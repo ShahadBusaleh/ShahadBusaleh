@@ -96,7 +96,7 @@ export function Experience() {
           <h2 className="text-3xl font-bold text-brand-teal-dark sm:text-4xl">
             {t.experience}
           </h2>
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-brand-teal" />
+          <div className="mx-auto heading-bar mt-4 h-1 w-16 rounded-full bg-brand-teal" />
         </Reveal>
 
         <div className="space-y-8">
@@ -104,7 +104,7 @@ export function Experience() {
             const data = item[locale];
             return (
               <Reveal key={data.company} delay={index * 80}>
-                <div className="border-s-2 border-brand-teal ps-5">
+                <div className="timeline-item">
                   <p className="font-semibold text-brand-teal-dark">
                     {data.role}
                   </p>

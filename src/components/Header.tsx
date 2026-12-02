@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { useLanguage } from "./LanguageProvider";
@@ -10,6 +10,30 @@ export function Header() {
   const { locale, toggleLocale } = useLanguage();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      progressRef.current?.style.setProperty("--progress", String(progress));
+      setScrolled(window.scrollY > 12);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
   const items = navItems[locale];
 
   useEffect(() => {
@@ -41,8 +65,21 @@ export function Header() {
   }, [items]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-brand-teal/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-brand-teal/95 backdrop-blur-md transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_8px_30px_-12px_rgba(26,47,53,0.6)]" : ""
+      }`}
+    >
+      <div
+        ref={progressRef}
+        className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-brand-cream"
+        aria-hidden
+      />
+      <div
+        className={`mx-auto flex max-w-6xl items-center justify-between px-6 transition-[padding] duration-300 ${
+          scrolled ? "py-3" : "py-4"
+        }`}
+      >
         <Link
           href="/#home"
           className="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cream"
@@ -83,6 +120,13 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <Link
+            href="/v2/"
+            className="try-new inline-flex items-center gap-1.5 rounded-full bg-brand-cream px-3 py-1.5 text-xs font-semibold text-brand-teal-dark transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cream"
+          >
+            <span aria-hidden>✨</span>
+            {locale === "en" ? "New design" : "التصميم الجديد"}
+          </Link>
           <button
             type="button"
             onClick={toggleLocale}

@@ -1,9 +1,11 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { useLanguage } from "./LanguageProvider";
 import { ui } from "@/lib/i18n";
+import { trackSpotlight } from "@/lib/spotlight";
 
 type ProjectCardProps = {
   project: Project;
@@ -23,7 +25,8 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
 
   return (
     <article
-      className={`group flex flex-col rounded-2xl border border-brand-teal/10 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg ${
+      onMouseMove={trackSpotlight}
+      className={`spotlight group flex h-full flex-col rounded-2xl border border-brand-teal/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-teal/30 hover:shadow-xl ${
         featured ? "lg:col-span-2" : ""
       }`}
     >
@@ -56,10 +59,11 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
       </ul>
 
       <div className="mb-5 flex flex-wrap gap-2">
-        {project.stack.map((tech) => (
+        {project.stack.map((tech, i) => (
           <span
             key={tech}
-            className="rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700"
+            style={{ "--i": i } as CSSProperties}
+            className="pop rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700"
           >
             {tech}
           </span>
@@ -70,11 +74,22 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
         {project.caseStudy && (
           <Link
             href={`/work/${project.caseStudy}`}
-            className="inline-flex items-center gap-2 rounded-full bg-brand-teal px-4 py-2 text-sm font-semibold text-brand-cream transition-colors hover:bg-brand-teal-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal"
+            className="btn-sheen inline-flex items-center gap-2 rounded-full bg-brand-teal px-4 py-2 text-sm font-semibold text-brand-cream transition-colors hover:bg-brand-teal-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal"
           >
             {t.readCaseStudy}
-            <span aria-hidden className="rtl:rotate-180">→</span>
+            <span aria-hidden className="transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1">→</span>
           </Link>
+        )}
+        {project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand-teal transition-colors hover:text-brand-teal-dark"
+          >
+            <span aria-hidden>▶</span>
+            {t.demoVideo}
+          </a>
         )}
         {project.live && (
           <a
