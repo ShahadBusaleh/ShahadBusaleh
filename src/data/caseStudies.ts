@@ -286,12 +286,12 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Next.js 15", "TypeScript", "Tailwind", "Clerk", "Prisma", "PostgreSQL", "Vercel AI SDK", "Gemini (V1)", "Groq + NVIDIA NIM (V2)", "SerpApi", "Zod", "Vitest"],
     en: {
       title: "Travel-In — AI Travel Concierge",
-      context: "V1: Rkiza V-Camp 2026, team of 4, built in 7 days, 1st place · V2: rebuilt and extended on my own (Nov 2026)",
+      context: "V1: Rkiza V-Camp 2026, team of 4, built in 7 days, 1st place · V2: built with Ziyad Tammar (Nov 2026)",
       problem:
         "Planning a trip means jumping between search engines, blogs, hotel sites and flight sites, then stitching it into a plan and a budget by hand. Travellers in Saudi Arabia and the GCC also need things global tools ignore: local events, Hijri dates, prayer times and prices in their own currency.",
       audience:
         "Travellers in Saudi Arabia and the GCC planning a domestic or regional trip, alone, as a couple or with family.",
-      role: "In V1 I was the Full Stack Developer and AI System Designer: architecture, API design, AI integration, the database, and turning the Figma designs into UI. In V2 I worked alone: I refocused the product on Saudi and GCC travellers, added the events, shortlist and transport features, and hardened the platform with tests, caching and rate limiting.",
+      role: "In V1 I was the Full Stack Developer and AI System Designer: architecture, API design, AI integration, the database, and turning the Figma designs into UI. In V2, built with Ziyad Tammar, I owned the backend, the AI agents and the APIs: refocusing the product on Saudi and GCC travellers, the events, shortlist and transport features, the LLM fallback chain, search caching and rate limiting. Ziyad handled the frontend, deployment, and the security review and fixes.",
       decisions: [
         {
           title: "Structured output, not free text",
@@ -322,12 +322,12 @@ export const caseStudies: CaseStudy[] = [
     },
     ar: {
       title: "Travel-In — مساعد السفر الذكي",
-      context: "النسخة الأولى: Rkiza V-Camp 2026، فريق من 4، بُنيت في 7 أيام، المركز الأول · النسخة الثانية: أعدتُ بناءها وطوّرتها بنفسي (نوفمبر 2026)",
+      context: "النسخة الأولى: Rkiza V-Camp 2026، فريق من 4، بُنيت في 7 أيام، المركز الأول · النسخة الثانية: مع زياد تمار (نوفمبر 2026)",
       problem:
         "تخطيط الرحلة يعني التنقل بين محركات البحث والمدونات ومواقع الفنادق والطيران، ثم تجميع كل ذلك في خطة وميزانية يدويًا. والمسافر في السعودية والخليج يحتاج أشياء تتجاهلها الأدوات العالمية: الفعاليات المحلية، والتاريخ الهجري، ومواقيت الصلاة، والأسعار بعملته.",
       audience:
         "المسافرون في السعودية والخليج الذين يخططون لرحلة داخلية أو إقليمية، وحدهم أو مع الشريك أو العائلة.",
-      role: "في النسخة الأولى كنتُ مطورة Full Stack ومصممة نظام الذكاء الاصطناعي: البنية، وتصميم الواجهات البرمجية، وتكامل الذكاء الاصطناعي، وقاعدة البيانات، وتحويل تصاميم Figma إلى واجهات. وفي النسخة الثانية عملتُ وحدي: ركّزتُ المنتج على المسافرين في السعودية والخليج، وأضفتُ الفعاليات وقائمة المقارنة ونصائح التنقل، وقوّيتُ المنصة بالاختبارات والتخزين المؤقت وتحديد معدل الطلبات.",
+      role: "في النسخة الأولى كنتُ مطورة Full Stack ومصممة نظام الذكاء الاصطناعي: البنية، وتصميم الواجهات البرمجية، وتكامل الذكاء الاصطناعي، وقاعدة البيانات، وتحويل تصاميم Figma إلى واجهات. وفي النسخة الثانية، مع زياد تمار، توليتُ الخلفية ووكلاء الذكاء الاصطناعي والواجهات البرمجية: تركيز المنتج على المسافرين في السعودية والخليج، والفعاليات وقائمة المقارنة ونصائح التنقل، وسلسلة النماذج الاحتياطية، والتخزين المؤقت للبحث وتحديد معدل الطلبات. وتولّى زياد الواجهة الأمامية والنشر ومراجعة الأمان وإصلاحها.",
       decisions: [
         {
           title: "مخرجات منظمة لا نص حر",
