@@ -145,7 +145,8 @@ const en = {
       {
         title: "Rafiq (رفيق)",
         badge: "In progress",
-        body: "AI agents that help wheelchair users get around Riyadh's public transport, re-planning when they report an obstacle.",
+        body: "AI agents that help wheelchair users get around Riyadh's public transport, re-planning when they report an obstacle. Still in development.",
+        link: { label: "Early demo video", href: "https://drive.google.com/drive/folders/1sSUzdYbygsCAyiEulFlCqs_lYalpBAQs" },
       },
       {
         title: "Arabic compliance assistant",
@@ -340,7 +341,8 @@ const ar: V2Content = {
       {
         title: "رفيق (Rafiq)",
         badge: "قيد التطوير",
-        body: "وكلاء ذكاء اصطناعي يساعدون مستخدمي الكراسي المتحركة على التنقل في النقل العام بالرياض، ويعيدون التخطيط عند الإبلاغ عن عائق.",
+        body: "وكلاء ذكاء اصطناعي يساعدون مستخدمي الكراسي المتحركة على التنقل في النقل العام بالرياض، ويعيدون التخطيط عند الإبلاغ عن عائق. ما زال قيد التطوير.",
+        link: { label: "فيديو عرض مبدئي", href: "https://drive.google.com/drive/folders/1sSUzdYbygsCAyiEulFlCqs_lYalpBAQs" },
       },
       {
         title: "مساعد امتثال عربي",
