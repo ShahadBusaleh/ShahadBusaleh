@@ -195,7 +195,7 @@ const en = {
     building: [
       {
         title: "Rafiq (رفيق)",
-        badge: "AgentX Hackathon · 5th edition",
+        badge: "AgentX Hackathon · 4th edition",
         tagline: "A voice-first AI companion for riding Riyadh's metro and buses without a companion.",
         body: "Wheelchair users and blind riders can't trust that a public-transport trip will work door to door, so they rely on a driver or a companion. Rafiq plans the trip around the rider's ability, stays with them during it, and gets help when something breaks.",
         points: [
@@ -235,7 +235,7 @@ const en = {
       {
         title: "iTop ITSM & Outlook add-in",
         badge: "Enterprise",
-        body: "Added two-level approvals and email notifications to iTop ITSM, with SSO by portal token and Azure AD SAML. Also deployed an HTML tool built by a chief officer in another department as an Outlook add-in, so staff open it inside Outlook.",
+        body: "Added two-level approvals and email notifications to iTop ITSM, with SSO by portal token and Azure AD SAML. Also deployed an HTML tool built by a senior executive officer in another department as an Outlook add-in, so staff open it inside Outlook.",
       },
       {
         title: "Endless Words",
@@ -466,7 +466,7 @@ const ar: V2Content = {
     building: [
       {
         title: "رفيق (Rafiq)",
-        badge: "هاكاثون AgentX · النسخة الخامسة",
+        badge: "هاكاثون AgentX · النسخة الرابعة",
         tagline: "رفيق ذكي يعمل بالصوت أولًا، يرافقك في مترو الرياض وحافلاتها دون حاجة لمرافق.",
         body: "مستخدمو الكراسي المتحركة والمكفوفون لا يثقون بأن رحلتهم بالنقل العام ستكتمل من الباب إلى الباب، فيعتمدون على سائق أو مرافق. رفيق يخطط الرحلة حسب قدرة المستخدم، ويبقى معه أثناءها، ويطلب المساعدة عندما يتعطل شيء.",
         points: [
@@ -506,7 +506,7 @@ const ar: V2Content = {
       {
         title: "iTop ITSM وإضافة Outlook",
         badge: "مؤسسي",
-        body: "أضفتُ موافقات على مستويين وإشعارات بريد إلى iTop ITSM، مع تسجيل دخول موحد عبر رمز البوابة وSAML من Azure AD. ونشرتُ أداة HTML بناها رئيس تنفيذي في إدارة أخرى كإضافة في Outlook، ليفتحها الموظفون من داخل Outlook.",
+        body: "أضفتُ موافقات على مستويين وإشعارات بريد إلى iTop ITSM، مع تسجيل دخول موحد عبر رمز البوابة وSAML من Azure AD. ونشرتُ أداة HTML بناها مسؤول تنفيذي أول في إدارة أخرى كإضافة في Outlook، ليفتحها الموظفون من داخل Outlook.",
       },
       {
         title: "Endless Words",
