@@ -170,8 +170,9 @@ export const caseStudies: CaseStudy[] = [
         },
       ],
       outcome: [
-        "Faithfulness 0.94 and context recall 0.91 (Ragas, 29 retrieval test cases)",
-        "54/54 golden test cases and 150+ offline unit tests passing",
+        "Ragas on 29 Consultant questions: faithfulness 0.94, context precision 0.91, context recall 0.91, answer relevancy 0.83, source-id recall 1.00",
+        "54/54 golden cases across all four agents (Orchestrator 14, HR 17, Consultant 10, Manager 13) and 158 unit tests passing",
+        "LLM-as-judge: the Consultant agent scored 5.00/5 on correctness and groundedness",
         "Hybrid RAG (vector + keyword search) over 176 policy and Saudi Labor Law documents, with cited sources",
       ],
       next: "Pilot it with a real HR team on a narrow use case (policy Q&A first), measure how many questions it resolves without HR, then expand to requests.",
@@ -202,8 +203,9 @@ export const caseStudies: CaseStudy[] = [
         },
       ],
       outcome: [
-        "Faithfulness بنسبة 0.94 وcontext recall بنسبة 0.91 (Ragas، على 29 حالة اختبار استرجاع)",
-        "نجاح 54/54 حالة اختبار مرجعية وأكثر من 150 اختبار وحدة",
+        "Ragas على 29 سؤالًا للوكيل المستشار: Faithfulness ‏0.94، وContext precision ‏0.91، وContext recall ‏0.91، وAnswer relevancy ‏0.83، وSource-id recall ‏1.00",
+        "نجاح 54/54 حالة مرجعية في الوكلاء الأربعة (المنسّق 14، والموارد البشرية 17، والمستشار 10، والمدير 13)، و158 اختبار وحدة",
+        "تقييم LLM-as-judge: حصل الوكيل المستشار على 5.00 من 5 في الصحة والاستناد إلى المصادر",
         "RAG هجين (بحث متجهي + بحث بالكلمات) على 176 وثيقة سياسات ونظام عمل سعودي، مع ذكر المصادر",
       ],
       next: "تجربته مع فريق موارد بشرية حقيقي على حالة استخدام محددة (أسئلة السياسات أولًا)، وقياس عدد الأسئلة التي يحلها دون تدخل الموارد البشرية، ثم التوسع إلى الطلبات.",
@@ -276,6 +278,83 @@ export const caseStudies: CaseStudy[] = [
         "محتوى الاجتماعات يبقى على بنية الشركة التحتية",
       ],
       next: "قياس الوقت الموفّر في كل اجتماع مع المستخدمين الدائمين، وتحويل المهام في المحاضر إلى متابعات قابلة للتتبع.",
+    },
+  },
+  {
+    slug: "travel-in",
+    badge: { en: "1st Place · Rkiza V-Camp 2026", ar: "المركز الأول · Rkiza V-Camp 2026" },
+    stack: ["Next.js 15", "TypeScript", "Tailwind", "Clerk", "Prisma", "PostgreSQL", "Vercel AI SDK", "Gemini (V1)", "Groq + NVIDIA NIM (V2)", "SerpApi", "Zod", "Vitest"],
+    en: {
+      title: "Travel-In — AI Travel Concierge",
+      context: "V1: Rkiza V-Camp 2026, team of 4, built in 7 days, 1st place · V2: rebuilt and extended on my own (Nov 2026)",
+      problem:
+        "Planning a trip means jumping between search engines, blogs, hotel sites and flight sites, then stitching it into a plan and a budget by hand. Travellers in Saudi Arabia and the GCC also need things global tools ignore: local events, Hijri dates, prayer times and prices in their own currency.",
+      audience:
+        "Travellers in Saudi Arabia and the GCC planning a domestic or regional trip, alone, as a couple or with family.",
+      role: "In V1 I was the Full Stack Developer and AI System Designer: architecture, API design, AI integration, the database, and turning the Figma designs into UI. In V2 I worked alone: I refocused the product on Saudi and GCC travellers, added the events, shortlist and transport features, and hardened the platform with tests, caching and rate limiting.",
+      decisions: [
+        {
+          title: "Structured output, not free text",
+          body: "The model returns a typed itinerary (days, activities, restaurants, cost breakdown) validated with Zod, so the UI can render, edit and price it instead of showing a wall of text.",
+          tradeoff: "More prompt and schema work up front, but plans that the rest of the product can use.",
+        },
+        {
+          title: "V2: go local instead of global",
+          body: "Instead of competing with global tools on worldwide destinations, V2 focuses on what they do badly: 356 events from the official Saudi Calendar 2026–27 across 7 regions, Hijri dates and prayer times inside the plan, transport advice per route (fly, drive or sea), and prices in SAR, AED, QAR, BHD, OMR or KWD.",
+          tradeoff: "A smaller market, but a clear reason to choose Travel-In over a general chatbot.",
+        },
+        {
+          title: "Compare, then book with the provider",
+          body: "V2 removed in-app checkout. Users shortlist up to 3 hotels and 3 flights, compare them side by side, and book on the provider's site, so Travel-In never handles payments.",
+          tradeoff: "No booking revenue, but far less risk and a simpler, more trustworthy product.",
+        },
+        {
+          title: "Resilient by design",
+          body: "Live search falls back across multiple API keys, the LLM falls back from Groq to NVIDIA NIM, and searches are cached and rate-limited in the database, so a single provider outage doesn't break a demo or a trip.",
+        },
+      ],
+      outcome: [
+        "V1 won 1st place at Rkiza V-Camp 2026 after a 7-day build",
+        "V2: 356 Saudi events, a compare-up-to-3 shortlist, transport advice, Hijri dates and prayer times, 6 GCC currencies",
+        "69 unit tests (Vitest), per-IP rate limiting, CSRF checks and Zod validation on every endpoint",
+      ],
+      next: "Test V2 with real travellers in the Eastern Province and Riyadh, and add itinerary sharing so a group can plan together.",
+    },
+    ar: {
+      title: "Travel-In — مساعد السفر الذكي",
+      context: "النسخة الأولى: Rkiza V-Camp 2026، فريق من 4، بُنيت في 7 أيام، المركز الأول · النسخة الثانية: أعدتُ بناءها وطوّرتها بنفسي (نوفمبر 2026)",
+      problem:
+        "تخطيط الرحلة يعني التنقل بين محركات البحث والمدونات ومواقع الفنادق والطيران، ثم تجميع كل ذلك في خطة وميزانية يدويًا. والمسافر في السعودية والخليج يحتاج أشياء تتجاهلها الأدوات العالمية: الفعاليات المحلية، والتاريخ الهجري، ومواقيت الصلاة، والأسعار بعملته.",
+      audience:
+        "المسافرون في السعودية والخليج الذين يخططون لرحلة داخلية أو إقليمية، وحدهم أو مع الشريك أو العائلة.",
+      role: "في النسخة الأولى كنتُ مطورة Full Stack ومصممة نظام الذكاء الاصطناعي: البنية، وتصميم الواجهات البرمجية، وتكامل الذكاء الاصطناعي، وقاعدة البيانات، وتحويل تصاميم Figma إلى واجهات. وفي النسخة الثانية عملتُ وحدي: ركّزتُ المنتج على المسافرين في السعودية والخليج، وأضفتُ الفعاليات وقائمة المقارنة ونصائح التنقل، وقوّيتُ المنصة بالاختبارات والتخزين المؤقت وتحديد معدل الطلبات.",
+      decisions: [
+        {
+          title: "مخرجات منظمة لا نص حر",
+          body: "يُرجع النموذج خطة رحلة منظمة (أيام، وأنشطة، ومطاعم، وتفصيل تكلفة) يُتحقق منها عبر Zod، فتعرضها الواجهة وتعدّلها وتسعّرها بدل كتلة نص.",
+          tradeoff: "عمل أكبر في الأوامر والمخطط مسبقًا، لكن الخطة تصبح قابلة للاستخدام في بقية المنتج.",
+        },
+        {
+          title: "النسخة الثانية: المحلي بدل العالمي",
+          body: "بدل منافسة الأدوات العالمية في الوجهات حول العالم، تركّز النسخة الثانية على ما تضعف فيه: 356 فعالية من تقويم السعودية الرسمي 2026–27 في 7 مناطق، والتاريخ الهجري ومواقيت الصلاة داخل الخطة، ونصيحة لكل مسار (طيران أو سيارة أو بحر)، والأسعار بالريال أو الدرهم أو الريال القطري أو الدينار البحريني أو الريال العُماني أو الدينار الكويتي.",
+          tradeoff: "سوق أصغر، لكن سبب واضح لاختيار Travel-In بدل روبوت محادثة عام.",
+        },
+        {
+          title: "قارن ثم احجز عند المزوّد",
+          body: "أزالت النسخة الثانية الدفع داخل التطبيق. يضيف المستخدم حتى 3 فنادق و3 رحلات إلى قائمة، ويقارنها جنبًا إلى جنب، ثم يحجز من موقع المزوّد، فلا يتعامل Travel-In مع المدفوعات.",
+          tradeoff: "لا عائد من الحجز، لكن مخاطر أقل ومنتج أبسط وأكثر موثوقية.",
+        },
+        {
+          title: "مرونة من التصميم",
+          body: "البحث الحي يتنقل بين عدة مفاتيح API، والنموذج اللغوي ينتقل من Groq إلى NVIDIA NIM عند الحاجة، ونتائج البحث تُخزَّن مؤقتًا مع تحديد معدل الطلبات في قاعدة البيانات، فلا يعطّل توقف مزوّد واحد العرض أو الرحلة.",
+        },
+      ],
+      outcome: [
+        "فازت النسخة الأولى بالمركز الأول في Rkiza V-Camp 2026 بعد بناء استغرق 7 أيام",
+        "النسخة الثانية: 356 فعالية سعودية، وقائمة مقارنة حتى 3، ونصائح التنقل، والتاريخ الهجري ومواقيت الصلاة، و6 عملات خليجية",
+        "69 اختبار وحدة (Vitest)، وتحديد معدل الطلبات لكل IP، وتحقق CSRF وZod في كل نقطة",
+      ],
+      next: "اختبار النسخة الثانية مع مسافرين حقيقيين في المنطقة الشرقية والرياض، وإضافة مشاركة الخطة ليخطط الأصدقاء والعائلة معًا.",
     },
   },
 ];
