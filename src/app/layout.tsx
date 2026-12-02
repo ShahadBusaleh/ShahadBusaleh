@@ -18,14 +18,15 @@ const notoArabic = Noto_Sans_Arabic({
 const SITE_URL = "https://shahadbusaleh.github.io/ShahadBusaleh/";
 const OG_IMAGE = `${SITE_URL}og.jpg`;
 const DESCRIPTION =
-  "AI Engineer in Saudi Arabia building Arabic-first agentic AI and RAG products, from user problem to shipped product. AgentX Hackathon finalist and Rkiza V-Camp 2026 winner.";
+  "AI Product Builder in Saudi Arabia: Arabic-first agentic AI and RAG products, from business need to shipped product. 1st place at Rkiza V-Camp 2026 and AgentX Hackathon finalist.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Shahad Busaleh — AI Engineer",
+  title: "Shahad Busaleh — AI Product Builder",
   description: DESCRIPTION,
   keywords: [
     "Shahad Busaleh",
+    "AI Product Builder",
     "AI Engineer",
     "Technical Product",
     "Agentic AI",
@@ -36,19 +37,19 @@ export const metadata: Metadata = {
   authors: [{ name: "Shahad Busaleh" }],
   alternates: { canonical: SITE_URL },
   openGraph: {
-    title: "Shahad Busaleh — AI Engineer",
+    title: "Shahad Busaleh — AI Product Builder",
     description:
-      "I build Arabic-first AI products, owning both the engineering and the product decisions behind them.",
+      "I turn business needs into shipped AI products people can trust, owning both the engineering and the product decisions.",
     url: SITE_URL,
     siteName: "Shahad Busaleh",
     type: "website",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Shahad Busaleh — AI Engineer" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Shahad Busaleh — AI Product Builder" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shahad Busaleh — AI Engineer",
+    title: "Shahad Busaleh — AI Product Builder",
     description:
-      "I build Arabic-first AI products, owning both the engineering and the product decisions behind them.",
+      "I turn business needs into shipped AI products people can trust, owning both the engineering and the product decisions.",
     images: [OG_IMAGE],
   },
 };

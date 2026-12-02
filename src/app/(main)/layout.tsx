@@ -9,11 +9,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Shahad Busaleh — AI Engineer (new design preview)",
-  // Preview only: keep it out of search results until it replaces the classic site.
-  robots: { index: false, follow: false },
+  title: "Shahad Busaleh — AI Product Builder",
 };
 
-export default function V2Layout({ children }: { children: React.ReactNode }) {
+export default function MainLayout({ children }: { children: React.ReactNode }) {
   return <div className={`${fraunces.variable} v2 flex-1`}>{children}</div>;
 }

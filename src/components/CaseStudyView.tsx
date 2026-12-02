@@ -28,7 +28,7 @@ export function CaseStudyView({ slug }: { slug: string }) {
       <header className="bg-brand-teal px-6 pb-14 pt-32">
         <div className="mx-auto max-w-3xl">
           <Link
-            href="/#projects"
+            href="/classic/#projects"
             className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-brand-cream/85 hover:text-brand-cream"
           >
             <span aria-hidden className="rtl:rotate-180">←</span>
@@ -119,13 +119,13 @@ export function CaseStudyView({ slug }: { slug: string }) {
             </a>
           ))}
           <Link
-            href="/#contact"
+            href="/classic/#contact"
             className="rounded-full border border-brand-teal/30 px-6 py-3 text-sm font-semibold text-brand-teal hover:bg-brand-teal/5"
           >
             {t.getInTouch}
           </Link>
           <Link
-            href="/#projects"
+            href="/classic/#projects"
             className="text-sm font-semibold text-brand-teal hover:text-brand-teal-dark"
           >
             {t.backToWork}

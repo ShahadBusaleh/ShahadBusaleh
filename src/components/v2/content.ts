@@ -55,7 +55,6 @@ const en = {
       { href: "#about", label: "About" },
     ],
     talk: "Let's talk",
-    classic: "Classic site",
     lang: "عربي",
   },
   hero: {
@@ -127,7 +126,7 @@ const en = {
         ],
         metric: "54/54 golden cases · Ragas faithfulness 0.94 · context precision & recall 0.91 · 158 unit tests",
         chips: ["FastAPI", "Qdrant", "Ragas", "Streamlit", "Docker"],
-        href: "/v2/work/yusor/",
+        href: "/work/yusor/",
         repo: "https://github.com/ShahadBusaleh/YusrAgent",
         demo: "https://drive.google.com/drive/folders/1OD2wvYFTHIAyO9OaUVcE1hvelW9TOnow",
       },
@@ -146,7 +145,7 @@ const en = {
         ],
         metric: "200+ users · replaced a paid transcription subscription",
         chips: ["Next.js", "FastAPI", "Whisper WASM", "LM Studio", "MS Graph"],
-        href: "/v2/work/meeting-assistant/",
+        href: "/work/meeting-assistant/",
       },
       {
         id: "travel",
@@ -170,7 +169,7 @@ const en = {
         ],
         metric: "Built in 7 days · 1st place · 356 Saudi events in V2",
         chips: ["Next.js 15", "Prisma", "PostgreSQL", "SerpApi", "Groq"],
-        href: "/v2/work/travel-in/",
+        href: "/work/travel-in/",
       },
       {
         id: "sada",
@@ -187,7 +186,7 @@ const en = {
         ],
         metric: "7 agents · 15K+ posts from 19 official accounts",
         chips: ["Python", "FastAPI", "Gemini", "PostgreSQL"],
-        href: "/v2/work/sada/",
+        href: "/work/sada/",
         demo: "https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI",
       },
     ] as Featured[],
@@ -312,7 +311,6 @@ const en = {
     moreWork: "More case studies",
   },
   footer: "Designed and built by Shahad.",
-  previewBanner: "You're viewing the new design preview.",
 };
 
 export type V2Content = typeof en;
@@ -326,7 +324,6 @@ const ar: V2Content = {
       { href: "#about", label: "عني" },
     ],
     talk: "لنتحدث",
-    classic: "التصميم الكلاسيكي",
     lang: "EN",
   },
   hero: {
@@ -398,7 +395,7 @@ const ar: V2Content = {
         ],
         metric: "نجاح 54/54 حالة · Faithfulness ‏0.94 · Context precision وrecall ‏0.91 · 158 اختبار وحدة",
         chips: ["FastAPI", "Qdrant", "Ragas", "Streamlit", "Docker"],
-        href: "/v2/work/yusor/",
+        href: "/work/yusor/",
         repo: "https://github.com/ShahadBusaleh/YusrAgent",
         demo: "https://drive.google.com/drive/folders/1OD2wvYFTHIAyO9OaUVcE1hvelW9TOnow",
       },
@@ -417,7 +414,7 @@ const ar: V2Content = {
         ],
         metric: "أكثر من 200 مستخدم · أغنى عن اشتراك مدفوع في خدمة نسخ",
         chips: ["Next.js", "FastAPI", "Whisper WASM", "LM Studio", "MS Graph"],
-        href: "/v2/work/meeting-assistant/",
+        href: "/work/meeting-assistant/",
       },
       {
         id: "travel",
@@ -441,7 +438,7 @@ const ar: V2Content = {
         ],
         metric: "بُنيت في 7 أيام · المركز الأول · 356 فعالية سعودية في V2",
         chips: ["Next.js 15", "Prisma", "PostgreSQL", "SerpApi", "Groq"],
-        href: "/v2/work/travel-in/",
+        href: "/work/travel-in/",
       },
       {
         id: "sada",
@@ -458,7 +455,7 @@ const ar: V2Content = {
         ],
         metric: "7 وكلاء · أكثر من 15 ألف منشور من 19 حسابًا رسميًا",
         chips: ["Python", "FastAPI", "Gemini", "PostgreSQL"],
-        href: "/v2/work/sada/",
+        href: "/work/sada/",
         demo: "https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI",
       },
     ],
@@ -583,7 +580,6 @@ const ar: V2Content = {
     moreWork: "دراسات حالة أخرى",
   },
   footer: "صمّمته وبنته شهد.",
-  previewBanner: "أنت تشاهد معاينة التصميم الجديد.",
 };
 
 export const v2Content = { en, ar };

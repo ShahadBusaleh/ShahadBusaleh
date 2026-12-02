@@ -1,34 +1,15 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { caseStudies, getCaseStudy } from "@/data/caseStudies";
-import { V2CaseStudy } from "@/components/v2/V2CaseStudy";
+import { caseStudies } from "@/data/caseStudies";
+import { RedirectTo } from "@/components/v2/RedirectTo";
 
 export const dynamicParams = false;
+export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export default async function OldV2CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const cs = getCaseStudy(slug);
-  if (!cs) return {};
-  return {
-    title: `${cs.en.title} — Case Study · Shahad Busaleh`,
-    description: cs.en.problem,
-  };
-}
-
-export default async function V2CaseStudyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  if (!getCaseStudy(slug)) notFound();
-  return <V2CaseStudy slug={slug} />;
+  return <RedirectTo href={`/work/${slug}/`} />;
 }
