@@ -120,6 +120,13 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <Link
+            href="/v2/"
+            className="try-new inline-flex items-center gap-1.5 rounded-full bg-brand-cream px-3 py-1.5 text-xs font-semibold text-brand-teal-dark transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cream"
+          >
+            <span aria-hidden>✨</span>
+            {locale === "en" ? "New design" : "التصميم الجديد"}
+          </Link>
           <button
             type="button"
             onClick={toggleLocale}

@@ -7,6 +7,14 @@
   --brand-cream: #e8dec9;
   --background: #fafafa;
   --foreground: #1a2f35;
+
+  /* v2 (lavender) design */
+  --v2-bg: #fcfbff;
+  --v2-ink: #1d1838;
+  --v2-lav: #7c5cdb;
+  --v2-lav-mid: #c9b9f3;
+  --v2-lav-soft: #f1ecfd;
+  --v2-line: #e9e4f5;
 }
 
 @theme inline {
@@ -18,6 +26,13 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-dm-sans);
   --font-arabic: var(--font-noto-arabic);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --color-v2-bg: var(--v2-bg);
+  --color-v2-ink: var(--v2-ink);
+  --color-v2-lav: var(--v2-lav);
+  --color-v2-lav-mid: var(--v2-lav-mid);
+  --color-v2-lav-soft: var(--v2-lav-soft);
+  --color-v2-line: var(--v2-line);
 }
 
 html {
@@ -32,6 +47,20 @@ body {
 
 html[dir="rtl"] body {
   font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
+}
+
+html[dir="rtl"] .v2 em {
+  font-style: normal;
+}
+
+html[dir="rtl"] .v2 .font-serif {
+  font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
+  font-style: normal;
+}
+
+.v2 ::selection {
+  background: var(--v2-lav);
+  color: white;
 }
 
 ::selection {
@@ -272,6 +301,114 @@ html[dir="rtl"] .scroll-progress {
   transform: translateX(120%);
 }
 
+/* ---------- v2 design ---------- */
+@keyframes v2-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-0.6deg); }
+}
+
+.v2-float {
+  animation: v2-float 6s ease-in-out infinite;
+}
+
+.v2-orbit {
+  animation: ring-spin 60s linear infinite;
+}
+
+@keyframes v2-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.6) rotate(45deg); opacity: 0.5; }
+}
+
+.v2-twinkle {
+  animation: v2-twinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes v2-draw {
+  from { stroke-dashoffset: 120; }
+  to { stroke-dashoffset: 0; }
+}
+
+.v2-scribble path {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: v2-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+}
+
+@keyframes v2-check-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.v2-check {
+  opacity: 0;
+  animation: v2-check-in 0.5s ease-out forwards;
+  animation-delay: calc(0.9s + var(--i, 0) * 0.35s);
+}
+
+@keyframes v2-bar-grow {
+  from { transform: scaleY(0.15); }
+  to { transform: scaleY(1); }
+}
+
+.v2-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+.reveal-visible .v2-bar {
+  animation: v2-bar-grow 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(0.2s + var(--i, 0) * 70ms);
+}
+
+@keyframes v2-wave {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.35); }
+}
+
+.v2-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v2-wave 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -90ms);
+}
+
+.v2-navlink {
+  background: linear-gradient(var(--v2-lav), var(--v2-lav)) no-repeat left bottom / 0 2px;
+  padding-bottom: 4px;
+  transition: background-size 0.3s, color 0.2s;
+}
+
+.v2-navlink:hover {
+  background-size: 100% 2px;
+}
+
+.v2-note {
+  transition: transform 0.3s;
+}
+
+.v2-note:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.v2 .spotlight::before {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(124, 92, 219, 0.1),
+    transparent 60%
+  );
+}
+
+/* Classic header → new design pill */
+@keyframes try-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 222, 201, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(232, 222, 201, 0); }
+}
+
+.try-new {
+  animation: try-glow 2.4s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -293,7 +430,23 @@ html[dir="rtl"] .scroll-progress {
   .photo-float,
   .text-shimmer,
   .scroll-cue-dot,
-  .timeline-item::after {
+  .timeline-item::after,
+  .v2-float,
+  .v2-orbit,
+  .v2-twinkle,
+  .v2-wave,
+  .try-new,
+  .reveal-visible .v2-bar {
+    animation: none;
+  }
+
+  .v2-check {
+    opacity: 1;
+    animation: none;
+  }
+
+  .v2-scribble path {
+    stroke-dashoffset: 0;
     animation: none;
   }
 
