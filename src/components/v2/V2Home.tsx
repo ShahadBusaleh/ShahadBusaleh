@@ -93,6 +93,12 @@ function Icon({ name, className = "h-5 w-5" }: { name: string; className?: strin
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
       );
+    case "play":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+          <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+        </svg>
+      );
     case "check":
       return (
         <svg {...common}>
@@ -427,6 +433,19 @@ export function V2Home() {
                       <span className="font-semibold text-v2-ink">{c.work.myRole}:</span> {p.role}
                     </p>
                     <p className="mt-4 rounded-xl bg-v2-lav-soft px-3 py-2 text-xs font-semibold text-v2-ink">{p.metric}</p>
+                    {p.demo && (
+                      <a
+                        href={p.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/demo relative z-10 mt-3 inline-flex items-center gap-2 self-start rounded-full bg-v2-ink px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-v2-lav"
+                      >
+                        <span className="grid h-5 w-5 place-items-center rounded-full bg-white/15 transition-transform group-hover/demo:scale-110">
+                          <Icon name="play" className="h-3 w-3" />
+                        </span>
+                        {c.work.demo}
+                      </a>
+                    )}
                     <div className="mt-4 flex items-center justify-between gap-3">
                       <div className="flex flex-wrap gap-1.5">
                         {p.chips.map((chip, i) => (

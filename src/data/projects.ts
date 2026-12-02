@@ -15,6 +15,7 @@ export type Project = {
   featured: boolean;
   github?: string;
   live?: string;
+  demo?: string;
   badge?: string;
   badgeAr?: string;
   caseStudy?: string;
@@ -55,6 +56,7 @@ export const projects: Project[] = [
     ],
     category: "ai",
     featured: true,
+    demo: "https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI",
     badge: "AgentX Hackathon Finalist (3rd Edition)",
     badgeAr: "متأهلة لنهائي هاكاثون AgentX (النسخة الثالثة)",
     caseStudy: "sada",
@@ -92,6 +94,7 @@ export const projects: Project[] = [
     category: "ai",
     featured: true,
     github: "https://github.com/ShahadBusaleh/YusrAgent",
+    demo: "https://drive.google.com/drive/folders/1OD2wvYFTHIAyO9OaUVcE1hvelW9TOnow",
     badge: "Completed — Bootcamp Capstone",
     badgeAr: "مكتمل — مشروع تخرج المعسكر",
     caseStudy: "yusor",

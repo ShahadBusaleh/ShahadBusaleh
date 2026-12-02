@@ -15,6 +15,7 @@ type Featured = {
   chips: string[];
   href: string;
   repo?: string;
+  demo?: string;
 };
 
 type More = {
@@ -85,6 +86,7 @@ const en = {
     caseStudy: "Read case study",
     myRole: "My role",
     code: "Code",
+    demo: "Watch demo",
     featured: [
       {
         id: "yusor",
@@ -97,6 +99,7 @@ const en = {
         chips: ["Hybrid RAG", "Qdrant", "FastAPI", "Ragas"],
         href: "/work/yusor/",
         repo: "https://github.com/ShahadBusaleh/YusrAgent",
+        demo: "https://drive.google.com/drive/folders/1OD2wvYFTHIAyO9OaUVcE1hvelW9TOnow",
       },
       {
         id: "meeting",
@@ -119,6 +122,7 @@ const en = {
         metric: "7 agents · 15K+ posts from 19 official accounts",
         chips: ["Python", "FastAPI", "Gemini", "PostgreSQL"],
         href: "/work/sada/",
+        demo: "https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI",
       },
     ] as Featured[],
     moreTitle: "More work",
@@ -277,6 +281,7 @@ const ar: V2Content = {
     caseStudy: "اقرأ دراسة الحالة",
     myRole: "دوري",
     code: "الكود",
+    demo: "شاهد العرض",
     featured: [
       {
         id: "yusor",
@@ -289,6 +294,7 @@ const ar: V2Content = {
         chips: ["Hybrid RAG", "Qdrant", "FastAPI", "Ragas"],
         href: "/work/yusor/",
         repo: "https://github.com/ShahadBusaleh/YusrAgent",
+        demo: "https://drive.google.com/drive/folders/1OD2wvYFTHIAyO9OaUVcE1hvelW9TOnow",
       },
       {
         id: "meeting",
@@ -311,6 +317,7 @@ const ar: V2Content = {
         metric: "7 وكلاء · أكثر من 15 ألف منشور من 19 حسابًا رسميًا",
         chips: ["Python", "FastAPI", "Gemini", "PostgreSQL"],
         href: "/work/sada/",
+        demo: "https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI",
       },
     ],
     moreTitle: "أعمال أخرى",

@@ -23,6 +23,7 @@ export const ui = {
   en: {
     viewProject: "View on GitHub",
     viewLive: "Live demo",
+    demoVideo: "Demo video",
     readCaseStudy: "Read case study",
     selectedWork: "Selected Work",
     moreWork: "More Work",
@@ -62,6 +63,7 @@ export const ui = {
   ar: {
     viewProject: "عرض على GitHub",
     viewLive: "عرض مباشر",
+    demoVideo: "فيديو العرض",
     readCaseStudy: "اقرأ دراسة الحالة",
     selectedWork: "أعمال مختارة",
     moreWork: "أعمال أخرى",

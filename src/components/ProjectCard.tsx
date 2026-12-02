@@ -80,6 +80,17 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
             <span aria-hidden className="transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1">→</span>
           </Link>
         )}
+        {project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand-teal transition-colors hover:text-brand-teal-dark"
+          >
+            <span aria-hidden>▶</span>
+            {t.demoVideo}
+          </a>
+        )}
         {project.live && (
           <a
             href={project.live}

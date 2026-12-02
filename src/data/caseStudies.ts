@@ -43,6 +43,13 @@ export const caseStudies: CaseStudy[] = [
       "Gemini",
       "GitHub Actions",
     ],
+    links: [
+      {
+        label: "Watch demo video",
+        labelAr: "شاهد فيديو العرض",
+        href: "https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI",
+      },
+    ],
     en: {
       title: "Sada (صدى) — Multi-Agent Audience Intelligence",
       context: "AgentX Hackathon · Team of 4 → continued independently",
@@ -126,6 +133,11 @@ export const caseStudies: CaseStudy[] = [
       "Docker",
     ],
     links: [
+      {
+        label: "Watch demo video",
+        labelAr: "شاهد فيديو العرض",
+        href: "https://drive.google.com/drive/folders/1OD2wvYFTHIAyO9OaUVcE1hvelW9TOnow",
+      },
       {
         label: "View on GitHub",
         labelAr: "عرض على GitHub",
