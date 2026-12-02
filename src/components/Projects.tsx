@@ -19,7 +19,7 @@ export function Projects() {
           <h2 className="text-3xl font-bold text-brand-teal-dark sm:text-4xl">
             {t.selectedWork}
           </h2>
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-brand-teal" />
+          <div className="mx-auto heading-bar mt-4 h-1 w-16 rounded-full bg-brand-teal" />
         </Reveal>
 
         <div className="mb-16 grid gap-6 lg:grid-cols-2">

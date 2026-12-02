@@ -15,12 +15,18 @@ export function Hero() {
       className="relative overflow-hidden bg-brand-teal px-6 pb-24 pt-32"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(232,222,201,0.12),transparent_50%)]" />
-      <div className="pointer-events-none absolute -right-20 top-20 h-72 w-72 rounded-full bg-brand-cream/5 blur-3xl" />
-      <div className="pointer-events-none absolute -left-16 bottom-10 h-56 w-56 rounded-full bg-brand-cream/5 blur-3xl" />
+      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden />
+      <div className="blob pointer-events-none absolute -right-20 top-20 h-72 w-72 rounded-full bg-brand-cream/10 blur-3xl" aria-hidden />
+      <div className="blob pointer-events-none absolute -left-16 bottom-10 h-56 w-56 rounded-full bg-brand-cream/10 blur-3xl [animation-delay:-6s]" aria-hidden />
+      <div className="blob pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 rounded-full bg-brand-teal-light/40 blur-3xl [animation-delay:-12s] [animation-duration:24s]" aria-hidden />
 
       <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-10 text-center lg:flex-row lg:items-center lg:gap-14 lg:text-start">
         <div className="hero-animate shrink-0" style={{ animationDelay: "0ms" }}>
-          <div className="relative mx-auto h-44 w-44 overflow-hidden rounded-[1.75rem] ring-2 ring-brand-cream/35 shadow-[0_20px_50px_-20px_rgba(26,47,53,0.55)] sm:h-52 sm:w-52 lg:h-64 lg:w-64">
+          <div className="photo-float relative mx-auto h-44 w-44 sm:h-52 sm:w-52 lg:h-64 lg:w-64">
+          <div className="absolute -inset-[3px] overflow-hidden rounded-[calc(1.75rem+3px)]" aria-hidden>
+            <div className="photo-ring" />
+          </div>
+          <div className="relative h-full w-full overflow-hidden rounded-[1.75rem] ring-1 ring-brand-cream/20 shadow-[0_20px_50px_-20px_rgba(26,47,53,0.55)]">
             <Image
               src={`${process.env.NEXT_PUBLIC_BASE_PATH}/profile.webp`}
               alt={locale === "en" ? profile.name : profile.nameAr}
@@ -29,6 +35,7 @@ export function Hero() {
               priority
               className="h-full w-full object-cover"
             />
+          </div>
           </div>
         </div>
 
@@ -43,7 +50,9 @@ export function Hero() {
             className="hero-animate text-4xl font-bold leading-tight text-brand-cream sm:text-5xl lg:text-6xl"
             style={{ animationDelay: "220ms" }}
           >
-            {locale === "en" ? profile.name : profile.nameAr}
+            <span className="text-shimmer">
+              {locale === "en" ? profile.name : profile.nameAr}
+            </span>
           </h1>
           <p
             className="hero-animate mx-auto max-w-2xl text-lg leading-relaxed text-brand-cream/85 lg:mx-0"
@@ -64,7 +73,7 @@ export function Hero() {
           >
             <a
               href="#projects"
-              className="rounded-full bg-brand-cream px-6 py-3 text-sm font-semibold text-brand-teal-dark transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cream"
+              className="btn-sheen rounded-full bg-brand-cream px-6 py-3 text-sm font-semibold text-brand-teal-dark transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cream"
             >
               {t.featuredWork}
             </a>
@@ -93,6 +102,17 @@ export function Hero() {
           </p>
         </div>
       </div>
+
+      <a
+        href="#projects"
+        className="hero-animate absolute bottom-6 left-1/2 hidden -translate-x-1/2 sm:block"
+        style={{ animationDelay: "800ms" }}
+        aria-label={t.featuredWork}
+      >
+        <span className="flex h-9 w-6 justify-center rounded-full border-2 border-brand-cream/50 pt-1.5">
+          <span className="scroll-cue-dot h-2 w-1 rounded-full bg-brand-cream" />
+        </span>
+      </a>
     </section>
   );
 }

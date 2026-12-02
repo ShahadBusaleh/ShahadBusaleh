@@ -83,7 +83,7 @@ export function About() {
           <h2 className="text-3xl font-bold text-brand-teal-dark sm:text-4xl">
             {t.about}
           </h2>
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-brand-teal" />
+          <div className="mx-auto heading-bar mt-4 h-1 w-16 rounded-full bg-brand-teal" />
         </Reveal>
 
         <div className="mx-auto max-w-2xl space-y-8">
@@ -105,7 +105,7 @@ export function About() {
                 {principles[locale].map((p) => (
                   <li
                     key={p.title}
-                    className="rounded-xl border border-brand-teal/15 bg-zinc-50 p-4"
+                    className="rounded-xl border border-brand-teal/15 bg-zinc-50 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-brand-teal/40 hover:shadow-md"
                   >
                     <p className="mb-1 text-sm font-semibold text-brand-teal-dark">
                       {p.title}
@@ -131,7 +131,7 @@ export function About() {
               <h3 className="mb-4 text-xl font-bold text-brand-teal-dark">
                 {t.training}
               </h3>
-              <div className="border-s-2 border-brand-teal ps-5">
+              <div className="timeline-item">
                 <p className="font-semibold text-brand-teal-dark">
                   {trainingData.title}
                 </p>
