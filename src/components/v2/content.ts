@@ -153,7 +153,7 @@ const en = {
         art: "travel",
         title: "Travel-In",
         tags: "AI travel concierge · 1st Place, Rkiza V-Camp 2026",
-        role: "V1: Full Stack Developer & AI System Designer in a team of 4 · V2: backend, AI agents and APIs, with Ziad Altammar on frontend, deployment and security",
+        role: "V1: Full Stack Developer & AI System Designer in a team of 4 · V2: backend, AI agents and APIs, with Ziyad Tammar on frontend, deployment and security",
         body: "Describe where you want to go, your dates, budget and group, and Travel-In builds a day-by-day itinerary with restaurants, local tips and an itemised cost, then lets you compare live hotels and flights.",
         standouts: [],
         versions: [
@@ -424,7 +424,7 @@ const ar: V2Content = {
         art: "travel",
         title: "Travel-In",
         tags: "مساعد سفر ذكي · المركز الأول في Rkiza V-Camp 2026",
-        role: "النسخة الأولى: مطورة Full Stack ومصممة نظام الذكاء الاصطناعي ضمن فريق من 4 · النسخة الثانية: الخلفية ووكلاء الذكاء الاصطناعي والواجهات البرمجية، مع زياد التمار في الواجهة الأمامية والنشر والأمان",
+        role: "النسخة الأولى: مطورة Full Stack ومصممة نظام الذكاء الاصطناعي ضمن فريق من 4 · النسخة الثانية: الخلفية ووكلاء الذكاء الاصطناعي والواجهات البرمجية، مع زياد تمار في الواجهة الأمامية والنشر والأمان",
         body: "صِف وجهتك وتواريخك وميزانيتك ومن معك، ويبني Travel-In خطة يومية بالمطاعم والنصائح المحلية وتكلفة مفصّلة، ثم تقارن الفنادق والرحلات بأسعار حية.",
         standouts: [],
         versions: [
