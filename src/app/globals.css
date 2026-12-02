@@ -128,17 +128,6 @@ html[dir="rtl"] body {
   animation: shimmer 6s linear infinite;
 }
 
-.hero-grid {
-  background-image: radial-gradient(rgba(232, 222, 201, 0.14) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-  animation: grid-pan 30s linear infinite;
-}
-
-@keyframes grid-pan {
-  to { background-position: 28px 28px; }
-}
-
 @keyframes scroll-cue {
   0% { transform: translateY(0); opacity: 0; }
   30% { opacity: 1; }
@@ -303,7 +292,6 @@ html[dir="rtl"] .scroll-progress {
   .photo-ring,
   .photo-float,
   .text-shimmer,
-  .hero-grid,
   .scroll-cue-dot,
   .timeline-item::after {
     animation: none;

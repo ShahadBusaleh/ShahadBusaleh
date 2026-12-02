@@ -4,6 +4,7 @@ import Image from "next/image";
 import { profile } from "@/data/profile";
 import { useLanguage } from "./LanguageProvider";
 import { ui } from "@/lib/i18n";
+import { AgentNetwork } from "./AgentNetwork";
 
 export function Hero() {
   const { locale } = useLanguage();
@@ -12,15 +13,13 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-brand-teal px-6 pb-24 pt-32"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-brand-teal px-6 pb-24 pt-32"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(232,222,201,0.12),transparent_50%)]" />
-      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden />
-      <div className="blob pointer-events-none absolute -right-20 top-20 h-72 w-72 rounded-full bg-brand-cream/10 blur-3xl" aria-hidden />
-      <div className="blob pointer-events-none absolute -left-16 bottom-10 h-56 w-56 rounded-full bg-brand-cream/10 blur-3xl [animation-delay:-6s]" aria-hidden />
-      <div className="blob pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 rounded-full bg-brand-teal-light/40 blur-3xl [animation-delay:-12s] [animation-duration:24s]" aria-hidden />
+      <div className="blob pointer-events-none absolute left-1/3 top-1/4 h-80 w-80 rounded-full bg-brand-teal-light/40 blur-3xl [animation-duration:24s]" aria-hidden />
+      <AgentNetwork />
 
-      <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-10 text-center lg:flex-row lg:items-center lg:gap-14 lg:text-start">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-10 text-center lg:flex-row lg:items-center lg:gap-14 lg:text-start">
         <div className="hero-animate shrink-0" style={{ animationDelay: "0ms" }}>
           <div className="photo-float relative mx-auto h-44 w-44 sm:h-52 sm:w-52 lg:h-64 lg:w-64">
           <div className="absolute -inset-[3px] overflow-hidden rounded-[calc(1.75rem+3px)]" aria-hidden>
@@ -105,12 +104,17 @@ export function Hero() {
 
       <a
         href="#projects"
-        className="hero-animate absolute bottom-6 left-1/2 hidden -translate-x-1/2 sm:block"
+        className="hero-animate absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
         style={{ animationDelay: "800ms" }}
         aria-label={t.featuredWork}
       >
         <span className="flex h-9 w-6 justify-center rounded-full border-2 border-brand-cream/50 pt-1.5">
           <span className="scroll-cue-dot h-2 w-1 rounded-full bg-brand-cream" />
+        </span>
+        <span className="hidden text-[11px] tracking-wide text-brand-cream/55 md:block">
+          {locale === "en"
+            ? "Tip: click the background to send messages between the agents"
+            : "جرّب: انقر على الخلفية لإرسال رسائل بين الوكلاء"}
         </span>
       </a>
     </section>
