@@ -1,11 +1,32 @@
-// Copy for the v2 design. Every claim here is sourced from the resume,
-// the case studies in src/data, or src/data/profile.ts — keep it that way.
+// Copy for the v2 design. Sourced from Shahad's profile summary (Dec 2026),
+// LinkedIn, and the case studies in src/data. Rules carried over from that summary:
+// - Yusor: she did NOT deploy the live demo; don't claim it.
+// - Travel-In: the demo is no longer live; no live link.
+// - Never claim BRDs, UAT, Jira, or hands-on Agile experience.
 
-export type V2Content = typeof en;
+type Featured = {
+  id: string;
+  art: string;
+  title: string;
+  tags: string;
+  role: string;
+  body: string;
+  metric: string;
+  chips: string[];
+  href: string;
+  repo?: string;
+};
+
+type More = {
+  title: string;
+  badge: string;
+  body: string;
+  link?: { label: string; href: string };
+};
 
 const en = {
   nav: {
-    subtitle: "AI Engineer · Agentic AI & Product",
+    subtitle: "AI Product Builder · Agentic AI · Full Stack",
     links: [
       { href: "#work", label: "Work" },
       { href: "#experience", label: "Experience" },
@@ -16,12 +37,12 @@ const en = {
     lang: "عربي",
   },
   hero: {
-    eyebrow: "AI Engineer · Arabic-first · Product-minded",
+    eyebrow: "AI Product Builder · Arabic-first · Full stack",
     headlineA: "Building AI",
     headlineB: "people can",
     headlineEm: "trust.",
     sub: [
-      "I design and ship Arabic-first AI agents, from the user's problem to a deployed product. Every answer is ",
+      "I turn business needs into shipped AI products, owning both the engineering and the product decisions. Every answer is ",
       { u: "cited" },
       ", every risky action needs ",
       { u: "approval" },
@@ -31,10 +52,11 @@ const en = {
     ] as (string | { u: string })[],
     ctaWork: "See my work",
     ctaLinkedIn: "LinkedIn profile",
-    openTo: "Open to AI Engineer & Technical Product roles · Available now · Eastern Province or Riyadh",
+    openTo:
+      "Open to IT Product Manager, Technical AI PM & AI Engineer roles · Available now · Eastern Province or Riyadh",
     cards: {
       faithfulness: { value: "0.94", label: "faithfulness", note: "Yusor HR agent" },
-      agents: { value: "7 agents", label: "15K+ real posts", note: "Sada" },
+      agents: { value: "200+", label: "employees use my tools", note: "Algosaibi Group" },
       award: { value: "1st place", label: "Rkiza V-Camp 2026", note: "Travel-In · built in 7 days" },
       checklistTitle: "My AI…",
       checklist: ["cites its sources", "asks before it acts", "says “I don't know”"],
@@ -42,76 +64,96 @@ const en = {
   },
   pillars: [
     {
-      icon: "ai",
-      title: "AI Engineering",
-      items: "Multi-agent systems · Hybrid RAG · LLM evaluation · Hugging Face",
-    },
-    {
       icon: "product",
       title: "Product Thinking",
-      items: "Problem framing · Scoping · Human-in-the-loop design",
+      items: "Problem framing · Scoping · Success metrics · Human-in-the-loop design",
+    },
+    {
+      icon: "ai",
+      title: "AI Engineering",
+      items: "Multi-agent systems · Hybrid RAG · LLM evaluation (Ragas) · Local LLMs",
     },
     {
       icon: "enterprise",
-      title: "Enterprise Delivery",
-      items: "ASP.NET Core · FastAPI · Entra ID SSO · Microsoft Graph",
+      title: "Full Stack & Enterprise",
+      items: "Next.js · FastAPI · ASP.NET Core · Entra ID SSO · Microsoft Graph",
     },
   ],
   work: {
     title: "Proof, not promises",
     subtitle: "Real data, measured results, and systems people use.",
     caseStudy: "Read case study",
+    myRole: "My role",
+    code: "Code",
     featured: [
-      {
-        id: "sada",
-        art: "sada",
-        title: "Sada (صدى)",
-        tags: "Multi-agent AI · AgentX Hackathon Finalist",
-        body: "Turns audience data from official YouTube, X and Instagram accounts into content decisions: what to post, where, when, and why it worked.",
-        metric: "7 agents · 15K+ posts from 19 official accounts",
-        chips: ["Python", "FastAPI", "Gemini", "PostgreSQL"],
-        href: "/work/sada/",
-      },
       {
         id: "yusor",
         art: "yusor",
         title: "Yusor (يُسر)",
-        tags: "Bilingual RAG · Bootcamp capstone",
-        body: "An Arabic/English HR assistant that answers from HR data and Saudi Labor Law, cites every source, and waits for human approval before risky actions. I built the Growth Agent and the first API backend.",
-        metric: "Faithfulness 0.94 · 54/54 golden cases",
-        chips: ["Qdrant", "Hybrid RAG", "FastAPI", "Docker"],
+        tags: "Bilingual multi-agent HR assistant · Bootcamp capstone",
+        role: "Repo owner · co-led evaluation · Arabic experience · Growth Agent",
+        body: "Answers employee questions from the HR database and Saudi Labor Law, cites its sources, checks every answer before the user sees it, and holds risky actions for human approval.",
+        metric: "Faithfulness 0.94 · context recall 0.91 · 54/54 golden cases · 158 unit tests",
+        chips: ["Hybrid RAG", "Qdrant", "FastAPI", "Ragas"],
         href: "/work/yusor/",
+        repo: "https://github.com/ShahadBusaleh/YusrAgent",
       },
       {
         id: "meeting",
         art: "meeting",
-        title: "AI Meeting Assistant",
-        tags: "Deployed · Enterprise",
-        body: "Turns meetings into summaries and formal minutes with a local AI model inside the corporate IT portal, so meeting content never leaves company servers.",
-        metric: "Replaced a paid transcription subscription · Single sign-on",
-        chips: ["Next.js", "FastAPI", "ASP.NET", "LM Studio"],
+        title: "MOM Platform",
+        tags: "AI meeting minutes · Deployed",
+        role: "Designed and built end to end",
+        body: "Records meetings and turns them into summaries and formal minutes on a local LLM, inside the company IT portal with single sign-on, so meeting content never leaves company servers.",
+        metric: "200+ users · replaced a paid transcription subscription",
+        chips: ["Next.js", "FastAPI", "LM Studio", "Entra ID"],
         href: "/work/meeting-assistant/",
       },
-    ],
+      {
+        id: "sada",
+        art: "sada",
+        title: "Sada (صدى)",
+        tags: "Agentic audience intelligence · AgentX Finalist",
+        role: "Agents, backend & API integrations · human labeling",
+        body: "Turns audience data from official YouTube, X and Instagram accounts into content decisions: what to post, where, when, and why a post worked.",
+        metric: "7 agents · 15K+ posts from 19 official accounts",
+        chips: ["Python", "FastAPI", "Gemini", "PostgreSQL"],
+        href: "/work/sada/",
+      },
+    ] as Featured[],
     moreTitle: "More work",
     more: [
       {
         title: "Travel-In",
         badge: "1st Place",
-        body: "AI travel concierge with Gemini-generated itineraries and live flight and hotel search. Built with my team in 7 days.",
-        link: { label: "travelin.blog", href: "https://travelin.blog" },
+        body: "AI travel concierge that won Rkiza V-Camp 2026. Built in 7 days as Full Stack Developer & AI System Designer: architecture, APIs, database and Gemini integration.",
+      },
+      {
+        title: "IT Equipment System",
+        badge: "200+ users",
+        body: "Digitized IT equipment requests, approvals and returns with multi-role workflows, Microsoft Graph emails and security controls. Deployed on IIS.",
+      },
+      {
+        title: "iTop ITSM & Outlook add-in",
+        badge: "Enterprise",
+        body: "Added two-level approvals and SSO (token + Azure AD SAML) to iTop, and shipped the KAI Authority Matrix Navigator as an Outlook add-in.",
       },
       {
         title: "Rafiq (رفيق)",
         badge: "In progress",
-        body: "Hackathon concept: an agent that accompanies wheelchair users and blind riders on Riyadh's metro and buses, re-planning when they report an obstacle.",
+        body: "AI agents that help wheelchair users get around Riyadh's public transport, re-planning when they report an obstacle.",
       },
       {
-        title: "IT Equipment System",
-        badge: "Deployed",
-        body: "Turned a paper process into a Preparer → Issuer → Receiver approval workflow with bilingual PDFs and Microsoft Graph emails.",
+        title: "Arabic compliance assistant",
+        badge: "In progress",
+        body: "An Arabic RAG assistant that helps Saudi businesses answer compliance questions from official sources.",
       },
-    ],
+      {
+        title: "Endless Words",
+        badge: "Graduation project",
+        body: "AI writing platform for idea generation, characters, style feedback and book covers. Flutter, Firebase and OpenAI API.",
+      },
+    ] as More[],
   },
   experience: {
     title: "Where I've worked",
@@ -120,26 +162,26 @@ const en = {
         role: "Software Developer · Tamheer",
         org: "Khalifa A. Algosaibi Group",
         period: "Dec 2025 – Jun 2026",
-        body: "Built internal AI and workflow systems from business need to deployment, used by 200+ employees.",
+        body: "Designed and deployed internal systems that automated IT operations: an AI meeting platform on a local LLM, an equipment issuance system, and iTop ITSM workflows. 200+ users.",
       },
       {
-        role: ".NET Web Developer · Internship",
+        role: ".NET Developer · Trainee & Volunteer",
         org: "IAU, Deanship of Scientific Research",
         period: "Aug 2025 – Jan 2026",
-        body: "Full Arabic ↔ English localization, workflow fixes, and faster EF Core queries.",
+        body: "ASP.NET Core MVC: full Arabic ↔ English localization, routing and upload fixes, and faster EF Core / LINQ queries.",
       },
       {
         role: "IT Trainee · Co-op",
         org: "GAC Saudi Arabia",
         period: "Jun – Aug 2025",
-        body: "Analyzed 10 months of IT tickets and turned them into Tableau dashboards for resource planning.",
+        body: "Analyzed 10 months of IT tickets into Tableau dashboards of peak periods and trends, plus hands-on IT support.",
       },
     ],
   },
   about: {
     titleA: "Engineer by training.",
     titleB: "Product thinker by habit.",
-    body: "I start every project by asking who it's for and what it replaces, before I choose a model. Then I build it, measure it, and keep humans in control of anything that matters.",
+    body: "My degree in Computer Information Systems taught me to see technology through business problems. I start every project by asking who it's for and what it replaces, before I choose a model. Then I build it, measure it, and keep humans in control of anything that matters.",
     principles: [
       { icon: "target", label: "Start from the problem" },
       { icon: "ruler", label: "Measure before claiming" },
@@ -148,26 +190,35 @@ const en = {
     ],
     recognitionTitle: "Recognition & learning",
     recognition: [
-      "AgentX Hackathon Finalist (3rd edition)",
       "1st Place, Rkiza V-Camp 2026",
-      "Agentic AI Bootcamp, SDA & WeCloudData",
+      "AgentX Hackathon Finalist",
+      "Agentic AI Bootcamp, SDA & WeCloudData (Oct 2026)",
+      "Product Management Basics, Pendo (Nov 2026)",
       "Microsoft Azure AI Fundamentals",
-      "AI Committee, Saudi Developers Community",
-      "B.S. Computer Information Systems, IAU",
+      "B.S. Computer Information Systems, IAU (2025)",
     ],
+    speaking: {
+      label: "Community",
+      title: "AI Committee member, Saudi Developers Community",
+      body: "Co-presented SDC's workshop “Web Without Limits: Building Web Experiences with AI” (Nov 22, 2026).",
+      alt: "Poster for the SDC workshop Web Without Limits",
+    },
   },
   contact: {
     titleA: "Have a problem worth solving?",
     titleB: "Let's talk.",
     note: "Let's build something people trust",
+    freelance: "Also open to freelance projects.",
   },
   footer: "Designed and built by Shahad.",
   previewBanner: "You're viewing the new design preview.",
 };
 
+export type V2Content = typeof en;
+
 const ar: V2Content = {
   nav: {
-    subtitle: "مهندسة ذكاء اصطناعي · الوكلاء الذكيون والمنتجات",
+    subtitle: "بانية منتجات ذكاء اصطناعي · وكلاء ذكيون · Full Stack",
     links: [
       { href: "#work", label: "الأعمال" },
       { href: "#experience", label: "الخبرة" },
@@ -178,12 +229,12 @@ const ar: V2Content = {
     lang: "EN",
   },
   hero: {
-    eyebrow: "مهندسة ذكاء اصطناعي · العربية أولًا · بعقلية المنتج",
+    eyebrow: "بانية منتجات ذكاء اصطناعي · العربية أولًا · Full Stack",
     headlineA: "أبني ذكاءً اصطناعيًا",
     headlineB: "يمكن",
     headlineEm: "الوثوق به.",
     sub: [
-      "أصمّم وأطلق وكلاء ذكاء اصطناعي عربيًا أولًا، من مشكلة المستخدم حتى منتج منشور. كل إجابة ",
+      "أحوّل احتياجات الأعمال إلى منتجات ذكاء اصطناعي منشورة، وأتولى قراراتها الهندسية والمنتجية معًا. كل إجابة ",
       { u: "بمصدرها" },
       "، وكل إجراء حساس ",
       { u: "بموافقة" },
@@ -193,10 +244,11 @@ const ar: V2Content = {
     ],
     ctaWork: "شاهد أعمالي",
     ctaLinkedIn: "حسابي على LinkedIn",
-    openTo: "متاحة لفرص هندسة الذكاء الاصطناعي والمنتجات التقنية · فورًا · المنطقة الشرقية أو الرياض",
+    openTo:
+      "متاحة لفرص إدارة منتجات تقنية المعلومات، وإدارة منتجات الذكاء الاصطناعي، وهندسة الذكاء الاصطناعي · فورًا · المنطقة الشرقية أو الرياض",
     cards: {
       faithfulness: { value: "0.94", label: "Faithfulness", note: "مساعد يُسر" },
-      agents: { value: "7 وكلاء", label: "+15 ألف منشور حقيقي", note: "صدى" },
+      agents: { value: "+200", label: "موظف يستخدمون أدواتي", note: "مجموعة القصيبي" },
       award: { value: "المركز الأول", label: "Rkiza V-Camp 2026", note: "Travel-In · في 7 أيام" },
       checklistTitle: "الذكاء الاصطناعي الذي أبنيه…",
       checklist: ["يذكر مصادره", "يستأذن قبل أن يتصرف", "يقول «لا أعرف»"],
@@ -204,55 +256,61 @@ const ar: V2Content = {
   },
   pillars: [
     {
-      icon: "ai",
-      title: "هندسة الذكاء الاصطناعي",
-      items: "أنظمة متعددة الوكلاء · RAG هجين · تقييم النماذج · Hugging Face",
-    },
-    {
       icon: "product",
       title: "التفكير المنتجي",
-      items: "صياغة المشكلة · تحديد النطاق · تصميم بإشراف بشري",
+      items: "صياغة المشكلة · تحديد النطاق · مؤشرات النجاح · تصميم بإشراف بشري",
+    },
+    {
+      icon: "ai",
+      title: "هندسة الذكاء الاصطناعي",
+      items: "أنظمة متعددة الوكلاء · RAG هجين · تقييم النماذج (Ragas) · نماذج محلية",
     },
     {
       icon: "enterprise",
-      title: "التسليم المؤسسي",
-      items: "ASP.NET Core · FastAPI · Entra ID SSO · Microsoft Graph",
+      title: "Full Stack والأنظمة المؤسسية",
+      items: "Next.js · FastAPI · ASP.NET Core · Entra ID SSO · Microsoft Graph",
     },
   ],
   work: {
     title: "إثباتات، لا وعود",
     subtitle: "بيانات حقيقية، ونتائج مُقاسة، وأنظمة يستخدمها الناس.",
     caseStudy: "اقرأ دراسة الحالة",
+    myRole: "دوري",
+    code: "الكود",
     featured: [
-      {
-        id: "sada",
-        art: "sada",
-        title: "صدى (Sada)",
-        tags: "ذكاء اصطناعي متعدد الوكلاء · متأهلة لنهائي AgentX",
-        body: "تحوّل بيانات الجمهور من الحسابات الرسمية على YouTube وX وInstagram إلى قرارات محتوى: ماذا يُنشر، وأين، ومتى، ولماذا نجح.",
-        metric: "7 وكلاء · أكثر من 15 ألف منشور من 19 حسابًا رسميًا",
-        chips: ["Python", "FastAPI", "Gemini", "PostgreSQL"],
-        href: "/work/sada/",
-      },
       {
         id: "yusor",
         art: "yusor",
         title: "يُسر (Yusor)",
-        tags: "RAG ثنائي اللغة · مشروع تخرج المعسكر",
-        body: "مساعد موارد بشرية بالعربية والإنجليزية يجيب من بيانات الموارد البشرية ونظام العمل السعودي، ويذكر كل مصدر، وينتظر موافقة بشرية قبل الإجراءات الحساسة. بنيتُ وكيل النمو وأول واجهة برمجية خلفية.",
-        metric: "Faithfulness ‏0.94 · نجاح 54/54 حالة مرجعية",
-        chips: ["Qdrant", "Hybrid RAG", "FastAPI", "Docker"],
+        tags: "مساعد موارد بشرية متعدد الوكلاء ثنائي اللغة · مشروع تخرج المعسكر",
+        role: "مالكة المستودع · شاركتُ في قيادة التقييم · التجربة العربية · وكيل النمو",
+        body: "يجيب عن أسئلة الموظفين من قاعدة بيانات الموارد البشرية ونظام العمل السعودي، ويذكر مصادره، ويتحقق من كل إجابة قبل وصولها للمستخدم، ويُبقي الإجراءات الحساسة بانتظار موافقة بشرية.",
+        metric: "Faithfulness ‏0.94 · Context recall ‏0.91 · نجاح 54/54 حالة · 158 اختبار وحدة",
+        chips: ["Hybrid RAG", "Qdrant", "FastAPI", "Ragas"],
         href: "/work/yusor/",
+        repo: "https://github.com/ShahadBusaleh/YusrAgent",
       },
       {
         id: "meeting",
         art: "meeting",
-        title: "مساعد الاجتماعات الذكي",
-        tags: "منشور · مؤسسي",
-        body: "يحوّل الاجتماعات إلى ملخصات ومحاضر رسمية بنموذج ذكاء اصطناعي محلي داخل بوابة IT المؤسسية، فلا يغادر محتوى الاجتماعات خوادم الشركة.",
-        metric: "أغنى عن اشتراك مدفوع في خدمة نسخ · تسجيل دخول موحد",
-        chips: ["Next.js", "FastAPI", "ASP.NET", "LM Studio"],
+        title: "منصة محاضر الاجتماعات (MOM)",
+        tags: "محاضر اجتماعات بالذكاء الاصطناعي · منشورة",
+        role: "تصميم وبناء كامل",
+        body: "تسجّل الاجتماعات وتحوّلها إلى ملخصات ومحاضر رسمية بنموذج لغوي محلي، داخل بوابة IT المؤسسية بتسجيل دخول موحد، فلا يغادر محتوى الاجتماعات خوادم الشركة.",
+        metric: "أكثر من 200 مستخدم · أغنت عن اشتراك مدفوع في خدمة نسخ",
+        chips: ["Next.js", "FastAPI", "LM Studio", "Entra ID"],
         href: "/work/meeting-assistant/",
+      },
+      {
+        id: "sada",
+        art: "sada",
+        title: "صدى (Sada)",
+        tags: "منصة وكلاء لذكاء الجمهور · متأهلة لنهائي AgentX",
+        role: "الوكلاء والخلفية وتكامل الواجهات · التصنيف البشري",
+        body: "تحوّل بيانات الجمهور من الحسابات الرسمية على YouTube وX وInstagram إلى قرارات محتوى: ماذا يُنشر، وأين، ومتى، ولماذا نجح المنشور.",
+        metric: "7 وكلاء · أكثر من 15 ألف منشور من 19 حسابًا رسميًا",
+        chips: ["Python", "FastAPI", "Gemini", "PostgreSQL"],
+        href: "/work/sada/",
       },
     ],
     moreTitle: "أعمال أخرى",
@@ -260,18 +318,32 @@ const ar: V2Content = {
       {
         title: "Travel-In",
         badge: "المركز الأول",
-        body: "مساعد سفر ذكي يولّد خطط رحلات عبر Gemini مع بحث حي عن الرحلات والفنادق. بنيناه كفريق في 7 أيام.",
-        link: { label: "travelin.blog", href: "https://travelin.blog" },
+        body: "مساعد سفر ذكي فاز بالمركز الأول في Rkiza V-Camp 2026. بنيناه في 7 أيام، وكنتُ مطورة Full Stack ومصممة نظام الذكاء الاصطناعي: البنية والواجهات البرمجية وقاعدة البيانات وتكامل Gemini.",
+      },
+      {
+        title: "نظام صرف معدات IT",
+        badge: "+200 مستخدم",
+        body: "رقمنة طلبات المعدات وموافقاتها وإرجاعها بسير عمل متعدد الأدوار، وإشعارات Microsoft Graph، وضوابط أمنية. منشور على IIS.",
+      },
+      {
+        title: "iTop ITSM وإضافة Outlook",
+        badge: "مؤسسي",
+        body: "أضفتُ موافقات على مستويين وتسجيل دخول موحد (Token وSAML عبر Azure AD) إلى iTop، وأطلقتُ متصفح مصفوفة الصلاحيات KAI كإضافة في Outlook.",
       },
       {
         title: "رفيق (Rafiq)",
         badge: "قيد التطوير",
-        body: "فكرة هاكاثون: وكيل يرافق مستخدمي الكراسي المتحركة والمكفوفين في مترو الرياض وحافلاتها، ويعيد التخطيط عندما يبلّغون عن عائق.",
+        body: "وكلاء ذكاء اصطناعي يساعدون مستخدمي الكراسي المتحركة على التنقل في النقل العام بالرياض، ويعيدون التخطيط عند الإبلاغ عن عائق.",
       },
       {
-        title: "نظام معدات IT",
-        badge: "منشور",
-        body: "حوّل عملية ورقية إلى سير موافقات (مُعِدّ → مُصدِر → مُستلِم) مع ملفات PDF ثنائية اللغة وإشعارات Microsoft Graph.",
+        title: "مساعد امتثال عربي",
+        badge: "قيد التطوير",
+        body: "مساعد RAG بالعربية يساعد المنشآت السعودية في الإجابة عن أسئلة الامتثال من المصادر الرسمية.",
+      },
+      {
+        title: "Endless Words",
+        badge: "مشروع التخرج",
+        body: "منصة كتابة بالذكاء الاصطناعي لتوليد الأفكار والشخصيات وملاحظات الأسلوب وأغلفة الكتب. Flutter وFirebase وOpenAI API.",
       },
     ],
   },
@@ -282,26 +354,26 @@ const ar: V2Content = {
         role: "مطورة برمجيات · تمهير",
         org: "مجموعة خليفة أ. القصيبي",
         period: "ديسمبر 2025 – يونيو 2026",
-        body: "بنيتُ أنظمة ذكاء اصطناعي وسير عمل داخلية من حاجة العمل حتى النشر، يستخدمها أكثر من 200 موظف.",
+        body: "صمّمتُ ونشرتُ أنظمة داخلية أتمتت عمليات تقنية المعلومات: منصة اجتماعات بنموذج لغوي محلي، ونظام صرف معدات، وسير عمل iTop ITSM. أكثر من 200 مستخدم.",
       },
       {
-        role: "مطورة ويب .NET · تدريب",
+        role: "مطورة .NET · متدربة ومتطوعة",
         org: "جامعة الإمام عبدالرحمن بن فيصل، عمادة البحث العلمي",
         period: "أغسطس 2025 – يناير 2026",
-        body: "تعريب كامل عربي ↔ إنجليزي، وإصلاحات في سير العمل، واستعلامات EF Core أسرع.",
+        body: "ASP.NET Core MVC: تعريب كامل عربي ↔ إنجليزي، وإصلاح التوجيه ورفع الملفات، واستعلامات EF Core وLINQ أسرع.",
       },
       {
         role: "متدربة IT · تدريب تعاوني",
         org: "GAC السعودية",
         period: "يونيو – أغسطس 2025",
-        body: "حللتُ 10 أشهر من تذاكر الدعم الفني وحوّلتها إلى لوحات Tableau لتخطيط الموارد.",
+        body: "حللتُ 10 أشهر من تذاكر الدعم الفني في لوحات Tableau لفترات الذروة والاتجاهات، مع دعم فني ميداني.",
       },
     ],
   },
   about: {
     titleA: "مهندسة بالتدريب.",
     titleB: "مفكّرة منتجات بالعادة.",
-    body: "أبدأ كل مشروع بسؤال: لمن هو؟ وما الذي يستبدله؟ قبل أن أختار النموذج. ثم أبنيه، وأقيسه، وأُبقي الإنسان صاحب القرار في كل ما يهم.",
+    body: "علّمني تخصص نظم المعلومات الحاسوبية أن أرى التقنية من خلال مشكلات الأعمال. أبدأ كل مشروع بسؤال: لمن هو؟ وما الذي يستبدله؟ قبل أن أختار النموذج. ثم أبنيه، وأقيسه، وأُبقي الإنسان صاحب القرار في كل ما يهم.",
     principles: [
       { icon: "target", label: "أبدأ من المشكلة" },
       { icon: "ruler", label: "أقيس قبل أن أدّعي" },
@@ -310,18 +382,25 @@ const ar: V2Content = {
     ],
     recognitionTitle: "التقدير والتعلّم",
     recognition: [
-      "متأهلة لنهائي هاكاثون AgentX (النسخة الثالثة)",
       "المركز الأول، Rkiza V-Camp 2026",
-      "معسكر Agentic AI، الأكاديمية السعودية الرقمية وWeCloudData",
+      "متأهلة لنهائي هاكاثون AgentX",
+      "معسكر Agentic AI، الأكاديمية السعودية الرقمية وWeCloudData (أكتوبر 2026)",
+      "Product Management Basics، ‏Pendo (نوفمبر 2026)",
       "Microsoft Azure AI Fundamentals",
-      "لجنة الذكاء الاصطناعي، المجتمع السعودي للمطورين",
-      "بكالوريوس نظم المعلومات الحاسوبية، جامعة الإمام عبدالرحمن بن فيصل",
+      "بكالوريوس نظم المعلومات الحاسوبية، جامعة الإمام عبدالرحمن بن فيصل (2025)",
     ],
+    speaking: {
+      label: "المجتمع",
+      title: "عضوة لجنة الذكاء الاصطناعي، المجتمع السعودي للمطورين",
+      body: "شاركتُ في تقديم ورشة «ويب بلا حدود: بناء تجارب الويب بالذكاء الاصطناعي» (22 نوفمبر 2026).",
+      alt: "ملصق ورشة ويب بلا حدود من المجتمع السعودي للمطورين",
+    },
   },
   contact: {
     titleA: "عندك مشكلة تستحق الحل؟",
     titleB: "لنتحدث.",
     note: "لنبنِ شيئًا يثق به الناس",
+    freelance: "متاحة أيضًا للمشاريع الحرة.",
   },
   footer: "صمّمته وبنته شهد.",
   previewBanner: "أنت تشاهد معاينة التصميم الجديد.",

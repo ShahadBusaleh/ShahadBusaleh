@@ -409,17 +409,23 @@ export function V2Home() {
             <div className="grid gap-6 lg:grid-cols-3">
               {c.work.featured.map((p, index) => (
                 <Reveal key={p.id} delay={index * 90}>
-                  <Link
-                    href={p.href}
+                  <div
                     onMouseMove={trackSpotlight}
-                    className="spotlight v2-card group flex h-full flex-col rounded-3xl border border-v2-line bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-v2-lav/40 hover:shadow-[0_24px_50px_-24px_rgba(60,40,120,0.4)]"
+                    className="spotlight v2-card group relative flex h-full flex-col rounded-3xl border border-v2-line bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-v2-lav/40 hover:shadow-[0_24px_50px_-24px_rgba(60,40,120,0.4)]"
                   >
                     <div className="mb-5 aspect-[20/13] overflow-hidden rounded-2xl">
                       <ProjectArt kind={p.art} />
                     </div>
-                    <h3 className="text-lg font-bold">{p.title}</h3>
+                    <h3 className="text-lg font-bold">
+                      <Link href={p.href} className="after:absolute after:inset-0 after:rounded-3xl after:content-['']">
+                        {p.title}
+                      </Link>
+                    </h3>
                     <p className="mt-0.5 text-xs font-semibold text-v2-lav">{p.tags}</p>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-v2-ink/65">{p.body}</p>
+                    <p className="mt-3 text-xs text-v2-ink/60">
+                      <span className="font-semibold text-v2-ink">{c.work.myRole}:</span> {p.role}
+                    </p>
                     <p className="mt-4 rounded-xl bg-v2-lav-soft px-3 py-2 text-xs font-semibold text-v2-ink">{p.metric}</p>
                     <div className="mt-4 flex items-center justify-between gap-3">
                       <div className="flex flex-wrap gap-1.5">
@@ -433,11 +439,25 @@ export function V2Home() {
                           </span>
                         ))}
                       </div>
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-v2-ink/80 transition-colors group-hover:border-v2-lav group-hover:bg-v2-lav group-hover:text-white" aria-label={c.work.caseStudy}>
-                        <Icon name="arrow" className="h-4 w-4" />
-                      </span>
+                      <div className="flex shrink-0 items-center gap-2">
+                        {p.repo && (
+                          <a
+                            href={p.repo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="relative z-10 grid h-9 w-9 place-items-center rounded-full border border-v2-line text-v2-ink/70 transition-colors hover:border-v2-lav hover:text-v2-lav"
+                            aria-label={`${c.work.code}: ${p.title}`}
+                            title={c.work.code}
+                          >
+                            <Icon name="github" className="h-4 w-4" />
+                          </a>
+                        )}
+                        <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-v2-ink/80 transition-colors group-hover:border-v2-lav group-hover:bg-v2-lav group-hover:text-white" aria-hidden>
+                          <Icon name="arrow" className="h-4 w-4" />
+                        </span>
+                      </div>
                     </div>
-                  </Link>
+                  </div>
                 </Reveal>
               ))}
             </div>
@@ -457,7 +477,7 @@ export function V2Home() {
                       <span className="rounded-full bg-v2-lav-soft px-2.5 py-0.5 text-[11px] font-semibold text-v2-lav">{p.badge}</span>
                     </div>
                     <p className="text-sm leading-relaxed text-v2-ink/65">{p.body}</p>
-                    {"link" in p && p.link && (
+                    {p.link && (
                       <a
                         href={p.link.href}
                         target="_blank"
@@ -547,6 +567,23 @@ export function V2Home() {
                   </a>
                 </div>
               </div>
+
+              <div className="mt-8 flex flex-col items-center gap-5 rounded-3xl bg-white p-5 shadow-[inset_0_0_0_1px_var(--v2-line)] sm:flex-row sm:p-6">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`${process.env.NEXT_PUBLIC_BASE_PATH}/v2/web-without-limits.jpg`}
+                  alt={c.about.speaking.alt}
+                  width={1080}
+                  height={1350}
+                  loading="lazy"
+                  className="h-40 w-32 shrink-0 rotate-[-3deg] rounded-xl object-cover shadow-[0_14px_30px_-14px_rgba(20,60,50,0.6)] transition-transform duration-300 hover:rotate-0 hover:scale-105"
+                />
+                <div className="text-center sm:text-start">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-v2-lav">{c.about.speaking.label}</p>
+                  <p className="mt-1.5 font-bold">{c.about.speaking.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-v2-ink/65">{c.about.speaking.body}</p>
+                </div>
+              </div>
             </div>
           </Reveal>
         </section>
@@ -555,9 +592,12 @@ export function V2Home() {
         <section id="contact" className="scroll-mt-24 px-5 pb-16">
           <Reveal className="mx-auto max-w-6xl">
             <div className="relative flex flex-col gap-6 rounded-3xl border border-v2-line bg-white p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-              <p className="font-serif text-2xl font-semibold">
-                {c.contact.titleA} <em className="font-medium italic text-v2-lav">{c.contact.titleB}</em>
-              </p>
+              <div>
+                <p className="font-serif text-2xl font-semibold">
+                  {c.contact.titleA} <em className="font-medium italic text-v2-lav">{c.contact.titleB}</em>
+                </p>
+                <p className="mt-1 text-sm text-v2-ink/55">{c.contact.freelance}</p>
+              </div>
               <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
                 {[
                   { icon: "mail", label: profile.email, href: `mailto:${profile.email}` },
