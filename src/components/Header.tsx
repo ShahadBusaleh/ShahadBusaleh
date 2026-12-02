@@ -81,7 +81,7 @@ export function Header() {
         }`}
       >
         <Link
-          href="/#home"
+          href="/classic/#home"
           className="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cream"
           onClick={() => setOpen(false)}
         >
@@ -99,7 +99,7 @@ export function Header() {
             return (
               <Link
                 key={item.href}
-                href={`/${item.href}`}
+                href={`/classic/${item.href}`}
                 className={`relative text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cream ${
                   isActive
                     ? "text-brand-cream"
@@ -121,7 +121,7 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/v2/"
+            href="/"
             className="try-new inline-flex items-center gap-1.5 rounded-full bg-brand-cream px-3 py-1.5 text-xs font-semibold text-brand-teal-dark transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cream"
           >
             <span aria-hidden>✨</span>
@@ -170,7 +170,7 @@ export function Header() {
             return (
               <Link
                 key={item.href}
-                href={`/${item.href}`}
+                href={`/classic/${item.href}`}
                 className={`text-sm font-medium transition-colors ${
                   isActive ? "text-brand-cream" : "text-brand-cream/75"
                 }`}

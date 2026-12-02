@@ -34,14 +34,14 @@ export function V2CaseStudy({ slug }: { slug: string }) {
   const others = caseStudies.filter((o) => o.slug !== slug);
 
   return (
-    <V2Shell classicHref={`/work/${slug}/`}>
+    <V2Shell>
       <main>
         {/* Header */}
         <section className="relative overflow-hidden px-5 pb-12 pt-10 lg:pb-16 lg:pt-14">
           <div className="pointer-events-none absolute -top-40 end-[-10rem] h-[30rem] w-[30rem] rounded-full bg-v2-lav-soft blur-3xl" aria-hidden />
           <div className="relative mx-auto max-w-6xl">
             <Link
-              href="/v2/#work"
+              href="/#work"
               className="hero-animate group mb-8 inline-flex items-center gap-2 text-sm font-semibold text-v2-ink/60 transition-colors hover:text-v2-lav"
             >
               <Icon name="arrow" className="h-4 w-4 rotate-180 transition-transform group-hover:-translate-x-1 rtl:rotate-0 rtl:group-hover:translate-x-1" />
@@ -191,7 +191,7 @@ export function V2CaseStudy({ slug }: { slug: string }) {
               {others.map((o, i) => (
                 <Reveal key={o.slug} delay={i * 70} className="min-w-0">
                   <Link
-                    href={`/v2/work/${o.slug}/`}
+                    href={`/work/${o.slug}/`}
                     onMouseMove={trackSpotlight}
                     className="spotlight group flex h-full items-center gap-4 rounded-2xl border border-v2-line bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-v2-lav/40"
                   >

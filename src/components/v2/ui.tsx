@@ -234,30 +234,20 @@ export function ProjectArt({ kind }: { kind: string }) {
 export function V2Shell({
   children,
   home = false,
-  classicHref = "/",
 }: {
   children: ReactNode;
   home?: boolean;
-  classicHref?: string;
 }) {
   const { locale, toggleLocale } = useLanguage();
   const c = v2Content[locale];
-  const to = (hash: string) => (home ? hash : `/v2/${hash}`);
+  const to = (hash: string) => (home ? hash : `/${hash}`);
 
   return (
     <div className="v2-page min-h-screen bg-v2-bg text-v2-ink">
-      {/* Preview banner */}
-      <div className="bg-v2-ink px-4 py-2 text-center text-xs text-white/85">
-        {c.previewBanner}{" "}
-        <Link href={classicHref} className="font-semibold text-v2-lav-mid underline underline-offset-2 hover:text-white">
-          {c.nav.classic} →
-        </Link>
-      </div>
-
       {/* Nav */}
       <header className="sticky top-0 z-40 border-b border-v2-line bg-v2-bg/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
-          <Link href={home ? "#top" : "/v2/"} className="flex items-center gap-3">
+          <Link href={home ? "#top" : "/"} className="flex items-center gap-3">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-v2-lav-soft font-serif text-xl font-semibold text-v2-lav shadow-[inset_0_0_0_1px_var(--v2-line)]">
               SB
             </span>

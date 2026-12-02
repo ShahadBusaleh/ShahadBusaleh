@@ -1,5 +1,8 @@
-import { V2Home } from "@/components/v2/V2Home";
+import type { Metadata } from "next";
+import { RedirectTo } from "@/components/v2/RedirectTo";
 
-export default function V2Page() {
-  return <V2Home />;
+export const metadata: Metadata = { robots: { index: false, follow: true } };
+
+export default function OldV2Home() {
+  return <RedirectTo href="/" />;
 }
