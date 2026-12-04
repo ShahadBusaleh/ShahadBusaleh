@@ -56,7 +56,6 @@ export const projects: Project[] = [
     ],
     category: "ai",
     featured: true,
-    demo: "https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI",
     live: "https://sada-sample-dashboard.onrender.com/",
     badge: "AgentX Hackathon Finalist (3rd Edition)",
     badgeAr: "متأهلة لنهائي هاكاثون AgentX (النسخة الثالثة)",
