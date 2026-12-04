@@ -230,7 +230,18 @@ export function V2Home() {
                           </span>
                         ))}
                       </div>
-                      <div className="flex shrink-0 items-center gap-2">
+                      <div className="flex shrink-0 flex-wrap items-center gap-2">
+                        {p.live && (
+                          <a
+                            href={p.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-sheen relative z-10 inline-flex items-center gap-1.5 rounded-full bg-v2-lav px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_8px_18px_-8px_var(--v2-lav)] transition-transform hover:-translate-y-0.5"
+                          >
+                            <Icon name="external" className="h-3.5 w-3.5" />
+                            {c.work.live}
+                          </a>
+                        )}
                         {p.demo && (
                           <a
                             href={p.demo}

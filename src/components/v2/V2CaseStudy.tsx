@@ -75,7 +75,7 @@ export function V2CaseStudy({ slug }: { slug: string }) {
                               : "btn-sheen inline-flex items-center gap-2 rounded-xl bg-v2-lav px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_var(--v2-lav)] transition-transform hover:-translate-y-0.5"
                           }
                         >
-                          <Icon name={isRepo ? "github" : "play"} className="h-4 w-4" />
+                          <Icon name={isRepo ? "github" : l.href.includes("drive.google.com") ? "play" : "external"} className="h-4 w-4" />
                           {locale === "en" ? l.label : l.labelAr}
                         </a>
                       );

@@ -45,6 +45,11 @@ export const caseStudies: CaseStudy[] = [
     ],
     links: [
       {
+        label: "Try the live dashboard",
+        labelAr: "جرّب لوحة صدى المباشرة",
+        href: "https://sada-sample-dashboard.onrender.com/",
+      },
+      {
         label: "Watch demo video",
         labelAr: "شاهد فيديو العرض",
         href: "https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI",

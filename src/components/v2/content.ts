@@ -23,6 +23,7 @@ type Featured = {
   href?: string;
   repo?: string;
   demo?: string;
+  live?: string;
 };
 
 type Building = {
@@ -108,6 +109,7 @@ const en = {
     standouts: "Competitive edge",
     code: "Code",
     demo: "Watch demo",
+    live: "Live demo",
     featured: [
       {
         id: "yusor",
@@ -188,6 +190,7 @@ const en = {
         chips: ["Python", "FastAPI", "Gemini", "PostgreSQL"],
         href: "/work/sada/",
         demo: "https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI",
+        live: "https://sada-sample-dashboard.onrender.com/",
       },
     ] as Featured[],
     buildingTitle: "Building now",
@@ -377,6 +380,7 @@ const ar: V2Content = {
     standouts: "الميزة التنافسية",
     code: "الكود",
     demo: "شاهد العرض",
+    live: "جرّب المنصة",
     featured: [
       {
         id: "yusor",
@@ -457,6 +461,7 @@ const ar: V2Content = {
         chips: ["Python", "FastAPI", "Gemini", "PostgreSQL"],
         href: "/work/sada/",
         demo: "https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI",
+        live: "https://sada-sample-dashboard.onrender.com/",
       },
     ],
     buildingTitle: "أعمل عليه الآن",
