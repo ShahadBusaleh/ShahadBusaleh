@@ -3,7 +3,7 @@
 // AI-MeetingAssistantSystem) and the Rafiq solution doc.
 // Rules:
 // - Yusor: she did NOT deploy the live demo; don't claim it.
-// - Travel-In V1 demo is no longer live; no live link.
+// - Travel-In V1 demo is no longer live; the live link (travelin.blog) is V2.
 // - The Algosaibi meeting tool is "AI Meeting Assistant" (never its internal name).
 // - Never claim BRDs, UAT, Jira, or hands-on Agile experience.
 
@@ -172,6 +172,7 @@ const en = {
         metric: "Built in 7 days · 1st place · 356 Saudi events in V2",
         chips: ["Next.js 15", "Prisma", "PostgreSQL", "SerpApi", "Groq"],
         href: "/work/travel-in/",
+        live: "https://travelin.blog/",
       },
       {
         id: "sada",
@@ -443,6 +444,7 @@ const ar: V2Content = {
         metric: "بُنيت في 7 أيام · المركز الأول · 356 فعالية سعودية في V2",
         chips: ["Next.js 15", "Prisma", "PostgreSQL", "SerpApi", "Groq"],
         href: "/work/travel-in/",
+        live: "https://travelin.blog/",
       },
       {
         id: "sada",
