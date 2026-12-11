@@ -5,7 +5,7 @@
 
 I turn business needs into shipped AI products, owning both the engineering and the product decisions. I build AI that real organizations can trust: every answer is **cited**, every risky action needs **approval**, and every claim is **measured**.
 
-🔍 Open to **IT Product Manager, Technical AI PM & AI Engineer** roles · Eastern Province or Riyadh · also open to freelance projects
+💼 Available for **freelance projects** · licensed freelancer
 
 🌐 **Portfolio:** [shahadbusaleh.github.io/ShahadBusaleh](https://shahadbusaleh.github.io/ShahadBusaleh/)<br>
 💼 [LinkedIn](https://www.linkedin.com/in/shahadbusaleh/) · 🎖️ [Credly](https://www.credly.com/users/shahad-busaleh/badges/credly) · ✉️ shahadbusaleh753@gmail.com
