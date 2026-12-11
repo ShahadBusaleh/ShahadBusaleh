@@ -75,7 +75,7 @@ const en = {
     ctaWork: "See my work",
     ctaLinkedIn: "LinkedIn profile",
     openTo:
-      "Open to IT Product Manager, Technical AI PM & AI Engineer roles · Available now · Eastern Province or Riyadh",
+      "Available for freelance projects · Licensed freelancer",
     cards: {
       faithfulness: { value: "0.94", label: "faithfulness", note: "Yusor HR agent" },
       agents: { value: "200+", label: "employees use my tools", note: "Algosaibi Group" },
@@ -300,7 +300,7 @@ const en = {
     titleA: "Have a problem worth solving?",
     titleB: "Let's talk.",
     note: "Let's build something people trust",
-    freelance: "Also open to freelance projects.",
+    freelance: "Available for freelance projects · Licensed freelancer.",
   },
   caseStudy: {
     back: "All work",
@@ -347,7 +347,7 @@ const ar: V2Content = {
     ctaWork: "شاهد أعمالي",
     ctaLinkedIn: "حسابي على LinkedIn",
     openTo:
-      "متاحة لفرص إدارة منتجات تقنية المعلومات، وإدارة منتجات الذكاء الاصطناعي، وهندسة الذكاء الاصطناعي · فورًا · المنطقة الشرقية أو الرياض",
+      "متاحة للعمل الحر · لديّ وثيقة عمل حر",
     cards: {
       faithfulness: { value: "0.94", label: "Faithfulness", note: "مساعد يُسر" },
       agents: { value: "+200", label: "موظف يستخدمون أدواتي", note: "مجموعة القصيبي" },
@@ -572,7 +572,7 @@ const ar: V2Content = {
     titleA: "عندك مشكلة تستحق الحل؟",
     titleB: "لنتحدث.",
     note: "لنبنِ شيئًا يثق به الناس",
-    freelance: "متاحة أيضًا للمشاريع الحرة.",
+    freelance: "متاحة للمشاريع الحرة · لديّ وثيقة عمل حر.",
   },
   caseStudy: {
     back: "كل الأعمال",
