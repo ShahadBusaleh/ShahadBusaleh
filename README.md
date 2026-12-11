@@ -59,7 +59,7 @@ Describe where you want to go, your dates, budget and group, and Travel-In build
 
 ## 🔨 Building Now
 
-- **Rafiq (رفيق)** · *AgentX Hackathon, 4th edition* — a voice-first AI companion that helps wheelchair users and blind riders use Riyadh's metro and buses without a companion. Plans by ability, re-plans when something breaks, and escalates to remote or in-person help. [Early demo video](https://drive.google.com/drive/folders/1sSUzdYbygsCAyiEulFlCqs_lYalpBAQs)
+- **Rafiq (رفيق)** · *AgentX Hackathon, 4th edition* — a voice-first AI companion that helps wheelchair users and blind riders use Riyadh's metro and buses without a companion. Plans by ability, re-plans when something breaks, and escalates to remote or in-person help. [Presentation](https://shahadbusaleh.github.io/Rafiq-Presentation/)
 - **Tawafuq (توافق)** — a compliance assistant that gives small businesses in Saudi Arabia a week-by-week licensing roadmap, with required documents, estimated fees and penalty warnings, decided by a compliance graph and deterministic rules rather than chat over PDFs
 
 ---

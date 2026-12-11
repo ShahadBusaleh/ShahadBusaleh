@@ -45,7 +45,7 @@ type More = {
   link?: { label: string; href: string };
 };
 
-const RAFIQ_DEMO = "https://drive.google.com/drive/folders/1sSUzdYbygsCAyiEulFlCqs_lYalpBAQs";
+const RAFIQ_PRESENTATION = "https://shahadbusaleh.github.io/Rafiq-Presentation/";
 
 const en = {
   nav: {
@@ -210,7 +210,7 @@ const en = {
         ],
         role: "Problem research, solution design and the multi-agent architecture · still building it with my team after the hackathon",
         chips: ["React Native", "Expo", "Supabase", "Tool calling"],
-        link: { label: "Early demo video", href: RAFIQ_DEMO },
+        link: { label: "View presentation", href: RAFIQ_PRESENTATION },
       },
       {
         title: "Tawafuq (توافق)",
@@ -482,7 +482,7 @@ const ar: V2Content = {
         ],
         role: "بحث المشكلة، وتصميم الحل، وبنية الوكلاء · ونواصل تطويره كفريق بعد الهاكاثون",
         chips: ["React Native", "Expo", "Supabase", "Tool calling"],
-        link: { label: "فيديو عرض مبدئي", href: RAFIQ_DEMO },
+        link: { label: "شاهد العرض التقديمي", href: RAFIQ_PRESENTATION },
       },
       {
         title: "توافق (Tawafuq)",
