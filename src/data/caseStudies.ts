@@ -288,6 +288,13 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "travel-in",
     badge: { en: "1st Place · Rkiza V-Camp 2026", ar: "المركز الأول · Rkiza V-Camp 2026" },
+    links: [
+      {
+        label: "Try Travel-In V2 live",
+        labelAr: "جرّب Travel-In (النسخة الثانية)",
+        href: "https://travelin.blog/",
+      },
+    ],
     stack: ["Next.js 15", "TypeScript", "Tailwind", "Clerk", "Prisma", "PostgreSQL", "Vercel AI SDK", "Gemini (V1)", "Groq + NVIDIA NIM (V2)", "SerpApi", "Zod", "Vitest"],
     en: {
       title: "Travel-In — AI Travel Concierge",

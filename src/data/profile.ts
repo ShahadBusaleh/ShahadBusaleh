@@ -19,6 +19,6 @@ export const profile = {
     "AgentX Hackathon Finalist · 1st Place, Rkiza V‑Camp 2026 · Enterprise AI tools deployed",
   highlightsAr:
     "متأهلة لنهائي هاكاثون ⁨AgentX⁩ · المركز الأول في ⁨Rkiza V‑Camp 2026⁩ · أدوات ذكاء اصطناعي مؤسسية منشورة",
-  openTo: "AI Engineer · Technical Product · Available immediately · Eastern Province or Riyadh",
-  openToAr: "مهندسة ذكاء اصطناعي · منتجات تقنية · متاحة فورًا · المنطقة الشرقية أو الرياض",
+  openTo: "Freelance projects · Licensed freelancer",
+  openToAr: "المشاريع الحرة · لديّ وثيقة عمل حر",
 };

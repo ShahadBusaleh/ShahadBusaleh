@@ -138,6 +138,7 @@ export const projects: Project[] = [
     ],
     category: "ai",
     featured: false,
+    live: "https://travelin.blog/",
     badge: "1st Place",
     badgeAr: "المركز الأول",
   },
