@@ -23,7 +23,7 @@ Turns audience data from official YouTube, X and Instagram accounts into content
 - Evidence first: reports only statistically significant patterns, never invented causes
 - Accuracy measured against blind human labels (macro-F1, Cohen's κ)
 
-🔗 [Live dashboard](https://sada-sample-dashboard.onrender.com/) · 🎬 [Demo video](https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI) · 📖 [Case study](https://shahadbusaleh.github.io/ShahadBusaleh/work/sada/)
+🎬 [Demo video](https://drive.google.com/drive/folders/1uJblFUM-are1fY4ZNa0ChTzXbPMP9QfI) · 📖 [Case study](https://shahadbusaleh.github.io/ShahadBusaleh/work/sada/)
 
 `Python` `FastAPI` `Gemini` `PostgreSQL` `React` `TypeScript`
 
